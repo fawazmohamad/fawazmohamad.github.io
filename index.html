@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamad Fawaz engineering portfolio</title>
+<meta name="claude:search" content="Engineering portfolio website for a mechanical engineering student, laid out like a set of drawing sheets. Visitors filter a grid of eleven university projects and open a case-study page for each, with problem, constraints, method, specifications, results and personal contribution. Includes an interactive morphing airfoil, a power-law viscosity explorer and a heat-sink results chart. Light and dark themes, burgundy accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a drawing set on gridded drafting paper. Each project is a numbered sheet with a title block; serif text, mono labels, burgundy for what is live. */
+:root{--bg:#f3f4f2;--panel:#fff;--ink:#1b1e21;--mute:#596166;--line:#cdd2d1;--accent:#7a1632;--accent-soft:#f3e4e8;--ok:#1f6b4a;--model:#1d5a8c;--warn:#8a5a00;--warn-bg:#fdf3d8;
+--grid:#e3e6e5;--display:"Times New Roman",Times,"Liberation Serif","Nimbus Roman",serif;--body:"Times New Roman",Times,"Liberation Serif","Nimbus Roman",serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#131516;--panel:#1b1e20;--ink:#e9eae7;--mute:#a0a8ab;--line:#353b3e;--accent:#e0708a;--accent-soft:#3a1c25;--ok:#6fc79d;--model:#7db6e6;--warn:#e9bd5b;--warn-bg:#33290f;--grid:#1b1f21}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#131516;--panel:#1b1e20;--ink:#e9eae7;--mute:#a0a8ab;--line:#353b3e;--accent:#e0708a;--accent-soft:#3a1c25;--ok:#6fc79d;--model:#7db6e6;--warn:#e9bd5b;--warn-bg:#33290f;--grid:#1b1f21}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:400 18px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:.01em}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.rv{display:none}
+body.review .rv{display:block}
+body.review span.rv{display:inline}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:8px;font:700 1.25rem/1 var(--display);text-decoration:none;letter-spacing:.03em;text-transform:uppercase;margin-right:auto}
+.brand b{color:var(--accent);font-weight:700}
+.bgear path{fill:var(--accent)}
+.nav nav{display:flex;gap:4px 16px;flex-wrap:wrap}
+.nav nav a{font-size:.9rem;text-decoration:none;color:var(--mute);padding:4px 0}
+.nav nav a:hover{color:var(--accent)}
+.toggle{font:500 .72rem/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;background:none;border:1px solid var(--line);color:var(--mute);padding:7px 10px;border-radius:2px;cursor:pointer}
+body.review .toggle{border-color:var(--warn);color:var(--warn);background:var(--warn-bg)}
+.draftbar{background:var(--warn-bg);color:var(--warn);font-size:.85rem;border-bottom:1px solid var(--line)}
+.draftbar .wrap{padding-top:8px;padding-bottom:8px}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#home"><svg class="bgear" viewBox="-50 -50 100 100" width="22" height="22" aria-hidden="true"></svg><span>Mohamad <b>Fawaz</b></span></a>
+    <nav aria-label="Sections">
+      <a href="#p01-injection-mold">FYP</a>
+      <a href="#work">Projects</a>
+      <a href="#internship">Internship</a>
+      <a href="#highlights">Highlights</a>
+      <a href="#reflection">Reflection</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="toggle" id="reviewToggle" type="button" aria-pressed="false" hidden>Review notes: off</button>
+  </div>
+</header>
+<div class="draftbar rv"><div class="wrap">Draft for your review. Amber notes mark details to confirm and files still needed. Switch review notes off to see the page as a recruiter would.</div></div>
+
+<main id="homeView">
+
+<style>
+.hero{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(3.2rem,10vw,6.4rem);text-transform:uppercase;letter-spacing:-.005em;margin:10px 0 18px}
+.hero h1 span{color:var(--accent)}
+.hero p.lead{font-size:1.1rem;max-width:58ch;margin:0 0 22px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;font:500 .95rem/1 var(--body);text-decoration:none;padding:13px 18px;border:1px solid var(--ink);border-radius:2px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#16090d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.primary{color:#16090d}}
+.btn:hover{transform:translateY(-1px)}
+.tblock{border:1.5px solid var(--ink);background:var(--panel);font-family:var(--mono);font-size:.8rem;display:grid;grid-template-columns:auto 1fr}
+.tblock div{padding:8px 10px;border-bottom:1px solid var(--line)}
+.tblock div:nth-child(odd){color:var(--mute);text-transform:uppercase;font-size:.68rem;letter-spacing:.06em;border-right:1px solid var(--line);white-space:nowrap}
+.tblock div:nth-last-child(-n+2){border-bottom:0}
+.foil{margin:36px 0 0}
+.sheet{position:relative;border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:6px;background:color-mix(in srgb,var(--panel) 82%,transparent);padding:34px 30px 26px}
+.z{position:absolute;font:500 .68rem/1 var(--mono);font-style:normal;color:var(--mute)}
+.z1{top:5px;left:25%}.z2{top:5px;left:75%}.z3{left:7px;top:30%}.z4{left:7px;top:72%}
+#gears{display:block;width:210px;max-width:60%;height:auto;margin:0 0 14px auto}
+#gears path{fill:none;stroke:var(--ink);stroke-width:1.6}#gears .g2 path{stroke:var(--accent)}
+#gears circle{fill:none;stroke:var(--mute);stroke-width:1;stroke-dasharray:4 3}
+#gears .spin{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
+#gears .g2.spin{animation:spinr 21s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinr{to{transform:rotate(-360deg)}}
+.foil svg{width:100%;height:auto;display:block}
+.foil figcaption{margin-top:6px}
+@media (max-width:760px){.hero{padding-top:30px}.hero-grid{grid-template-columns:1fr;gap:22px}.sheet{padding:26px 16px 18px}#gears{margin-left:0;width:170px}}
+</style>
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="sheet"><i class="z z1">2</i><i class="z z2">1</i><i class="z z3">B</i><i class="z z4">A</i>
+    <div class="hero-grid">
+      <div>
+        <div class="mono">Mechanical Engineering · American University of Beirut</div>
+        <h1>Mohamad <span>Fawaz</span></h1>
+        <p class="lead">Fourth-year mechanical engineering student. My work runs from an injection mold designed with INDEVCO Plastics for polymer test specimens, to a hinge-free morphing wing driven by shape-memory alloy wires, to measured and modeled heat-sink optimization.</p>
+        <div class="cta">
+          <a class="btn primary" href="#work">View 11 projects</a>
+          <a class="btn" href="#contact">Get in touch</a>
+          <a class="btn" href="cv/Mohamad-Fawaz-CV.pdf" target="_blank" rel="noopener">View CV (PDF)</a>
+        </div>
+      </div>
+      <div><svg id="gears" viewBox="-4 8 242 148" role="img" aria-label="Two meshing gears"></svg>
+      <div class="tblock" aria-label="Title block">
+        <div>Program</div><div>B.E. Mechanical Engineering</div>
+        <div>Institution</div><div>American University of Beirut</div>
+        <div>Location</div><div>Beirut, Lebanon</div>
+        <div>Sheets</div><div>11 project case studies</div>
+        <div>Rev</div><div>December 2026</div>
+      </div></div>
+    </div>
+    <figure class="foil">
+      <a href="#p09-urban-microclimate" aria-label="Open project 09"><img src="img/cool-dwg-pet-trees.jpg" alt="Four maps of pedestrian heat stress around a Beirut city block with street trees, at 10:00, 12:00, 14:00 and 16:00" style="display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line)"></a>
+      <figcaption class="mono">Fig. 1 · From Project 09 · pedestrian heat stress around a Beirut residential block with street trees · ENVI-met simulation, 18 August</figcaption>
+    </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+section.block{padding:56px 0;border-bottom:1px solid var(--line)}
+.shead{position:relative;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px;padding-bottom:16px}
+.shead::before{content:"";position:absolute;left:0;right:0;bottom:5px;height:1px;background:var(--ink)}
+.shead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:11px;background:linear-gradient(var(--ink),var(--ink)) left/1px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) right/1px 100% no-repeat}
+.shead h2{font-size:clamp(2rem,5vw,3rem);text-transform:uppercase}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.fcard{background:var(--panel);border:1.5px solid var(--ink);padding:26px;display:flex;flex-direction:column;gap:14px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.fcard:hover{transform:translateY(-3px);box-shadow:6px 6px 0 var(--accent)}
+.fcard h3{font-size:clamp(1.6rem,3.6vw,2.1rem)}
+.fcard p{margin:0;color:var(--mute)}
+.fcard .big{font:600 3.4rem/1 var(--display);color:var(--accent)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
+.facts b{display:block;font:700 1.55rem/1.1 var(--display)}
+.facts span{font-size:.75rem;color:var(--mute);line-height:1.3;display:block}
+.fcard.wide{grid-column:1/-1}
+.fimg{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.fcard.pic{flex-direction:row;align-items:center;gap:26px}
+.fcard.pic .ftxt{display:flex;flex-direction:column;gap:14px;flex:1 1 52%;min-width:0}
+.fcard.pic img{flex:1 1 48%;min-width:0;width:48%;height:auto;background:#fff;border:1px solid var(--line)}
+@media (max-width:760px){.fcard.pic{flex-direction:column}.fcard.pic img{width:100%}}
+.fcard{position:relative}
+.fcard::before,.fcard::after{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--accent)}
+.fcard::before{top:-2px;left:-2px;border-right:0;border-bottom:0}.fcard::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.go{font:500 .8rem/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+@media (max-width:760px){.feat{grid-template-columns:1fr}.fcard{padding:20px}}
+</style>
+<section class="block" id="featured">
+  <div class="wrap">
+    <div class="shead"><h2>Featured work</h2><div class="mono">Sheets 01 · 02 · 09</div></div>
+    <div class="feat">
+      <a class="fcard" href="#p01-injection-mold">
+        <div class="mono">01 · Final Year Project · INDEVCO Plastics</div>
+        <h3>Precision multi-geometry injection mold for DMA specimens</h3>
+        <p>A family mold that produces net-shape tensile and flexural test bars from recycled polymers, replacing hand-cut specimens that vary from one to the next.</p>
+        <img class="fimg" src="img/mold-cad-open.jpg" alt="The injection mold open with specimens ejected" loading="lazy">
+        <div class="facts">
+          <div><b>10</b><span>specimens per shot</span></div>
+          <div><b>323 kN</b><span>clamp needed after redesign, machine has 380</span></div>
+          <div><b>3.2</b><span>lowest safety factor at the operating point</span></div>
+        </div>
+        <span class="go">Open case study →</span>
+      </a>
+      <a class="fcard" href="#p02-morphing-wing">
+        <div class="mono">02 · MECH 617 · Smart materials</div>
+        <h3>SMA-driven compliant morphing UAV wing</h3>
+        <p>An adaptive trailing edge with no hinge. Opposing Nitinol wires bend a compliant structure up or down when heated by current.</p>
+        <img class="fimg" src="img/wing-cad-structure.jpg" alt="CAD of the wing's ribs, spars and SMA wires" loading="lazy">
+        <div class="facts">
+          <div><b>±10°</b><span>predicted deflection, not flight-tested</span></div>
+          <div><b>2412</b><span>NACA section</span></div>
+          <div><b>$10</b><span>of TPU and PLA for the printed prototype</span></div>
+        </div>
+        <span class="go">Open case study →</span>
+      </a>
+      <a class="fcard wide pic" href="#p09-urban-microclimate">
+        <div class="ftxt">
+        <div class="mono">09 · MECH 682 · Course winner</div>
+        <h3>Cool Beirut: urban heat island, retrofit and outdoor cooling</h3>
+        <p>A linked ENVI-met and OpenStudio study of a Beirut apartment block: what the heat island costs in cooling energy, what seven retrofit measures save, and how street trees change heat stress outside.</p>
+        <div class="facts">
+          <div><b>−57.5%</b><span>cooling electricity with the retrofit package</span></div>
+          <div><b>−7.2 K</b><span>pedestrian PET with street trees</span></div>
+          <div><b>1 of 3</b><span>winning projects in the course</span></div>
+        </div>
+        <span class="go">Open case study →</span>
+        </div>
+        <img src="img/cool-dwg-pet-change.jpg" alt="Maps of the change in pedestrian heat stress with trees and with a shading canopy" loading="lazy">
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{font:500 .8rem/1 var(--body);padding:9px 13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--ink);padding:18px;display:flex;flex-direction:column;gap:10px;text-decoration:none;min-width:0;transition:border-color .15s,transform .15s}
+.card:hover{border-top-color:var(--accent);transform:translateY(-2px)}
+.card .thumb{display:block;width:calc(100% + 36px);max-width:none;margin:-18px -18px 6px;aspect-ratio:16/9;object-fit:cover;object-position:center 30%;border-bottom:1px solid var(--line);background:#fff}
+.card .thumb.fit{object-fit:contain}
+.card{position:relative}
+.card .fig{position:absolute;top:8px;left:8px;font:500 .62rem/1 var(--mono);letter-spacing:.05em;background:var(--ink);color:var(--bg);padding:4px 6px}
+.card .num{font:600 2rem/1 var(--display);color:var(--accent)}
+.card h3{font-size:1.35rem}
+.card p{margin:0;font-size:.9rem;color:var(--mute)}
+.card .row{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.pill{display:inline-block;font:500 .66rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:5px 8px;border:1px solid currentColor;border-radius:2px;white-space:nowrap}
+.pill.ok{color:var(--ok)}.pill.model{color:var(--model)}.pill.live{color:var(--accent)}.pill.open{color:var(--warn)}
+.cats{font-size:.75rem;color:var(--mute);margin-top:auto;padding-top:8px;border-top:1px dashed var(--line)}
+.count{color:var(--mute);font-size:.85rem;margin:0 0 14px}
+</style>
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="shead"><h2>All projects</h2><div class="mono">Drawing index · 11 sheets</div></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects by area"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0;border:1px solid var(--line);background:var(--panel)}
+.skill{padding:16px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.skill b{font:600 1.3rem/1.1 var(--display);display:block}
+.skill small{display:block;color:var(--mute);font-size:.8rem;margin:2px 0 8px}
+.skill a{font:500 .75rem/1 var(--mono);text-decoration:none;border:1px solid var(--line);padding:4px 6px;margin:0 4px 4px 0;display:inline-block}
+.skill a:hover{border-color:var(--accent);color:var(--accent)}
+.note{background:var(--warn-bg);color:var(--warn);border-left:3px solid var(--warn);padding:10px 14px;font-size:.88rem;margin-top:16px}
+</style>
+<section class="block" id="skills">
+  <div class="wrap">
+    <div class="shead"><h2>Tools and where I used them</h2><div class="mono">Each tool links to its project sheets</div></div>
+    <div class="skills" id="skillGrid"></div>
+  </div>
+</section>
+
+<style>
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.hcard{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);padding:18px 20px}
+.hcard h3{font-size:1.08rem;margin:6px 0 8px}
+.hcard p{margin:0;font-size:.95rem;color:var(--mute)}
+.hcard a{color:var(--accent)}
+.refl{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px 34px}
+.refl article{border-top:1px dashed var(--line);padding-top:14px}
+.refl h3{font-size:1.12rem;margin:4px 0 8px}
+.refl p{margin:0 0 10px}
+.refl a{color:var(--accent)}
+.intern{max-width:68ch}
+.intern li{margin-bottom:6px}
+</style>
+<section class="block" id="highlights">
+  <div class="wrap">
+    <div class="shead"><h2>Highlights</h2><div class="mono">Recognition and results</div></div>
+    <div class="hl">
+      <div class="hcard"><div class="mono">Award · 27 November 2026</div><h3>Certificate of Achievement, MECH 682 design challenge</h3><p>Our Cool Beirut study was one of three projects recognized by Eco Consulting and the AUB teaching team, and it is <a href="https://www.ser-med.com/course/enhance-building-energy-performance-and-urban-outdoor-comfort-for-beirut-current-and-future-climates" target="_blank" rel="noopener">published on SERMED</a>. <a href="#p09-urban-microclimate">Open the project</a>.</p></div>
+      <div class="hcard"><div class="mono">Final Year Project · INDEVCO Plastics</div><h3>A ten-cavity mold that fits its press</h3><p>My redesign brought the clamp force needed from 411 kN to 323 kN, inside the machine's 380 kN, with a safety factor of at least 3.2 at the operating point. <a href="#p01-injection-mold">Open the project</a>.</p></div>
+      <div class="hcard"><div class="mono">Built and tested</div><h3>Hardware that ran</h3><p>A stair-climbing trolley tested on real stairs, an RC microcar that got through speed, drag and obstacle stages, and a radio-controlled fiberglass speed boat. <a href="#work">See all projects</a>.</p></div>
+      <div class="hcard"><div class="mono">Activity · 2025</div><h3>Team MVP, AUB Outdoors</h3><p>Recognized as most valuable member of the security team at AUB Outdoors.</p></div>
+    </div>
+  </div>
+</section>
+<section class="block" id="internship">
+  <div class="wrap">
+    <div class="shead"><h2>Internship</h2><div class="mono">Seeking · HVAC first</div></div>
+    <div class="intern">
+      <p>I have not done an internship yet. I am looking for one now, with HVAC as my first choice, and automotive or other hands-on technical work after that.</p>
+      <p>What I can bring to it:</p>
+      <ul>
+        <li>Outdoor microclimate simulation in ENVI-met, which I ran for the <a href="#p09-urban-microclimate">Cool Beirut study</a>, alongside the team's building-energy model in OpenStudio and EnergyPlus.</li>
+        <li>SolidWorks parts, assemblies and drawings, my main role on most of my projects.</li>
+        <li>Structural analysis in ANSYS Workbench, from my <a href="#p01-injection-mold">Final Year Project</a>.</li>
+      </ul>
+      <p><a class="btn" href="cv/Mohamad-Fawaz-CV.pdf" target="_blank" rel="noopener">View CV (PDF)</a> <a class="btn" href="#contact">Get in touch</a></p>
+    </div>
+  </div>
+</section>
+<section class="block" id="reflection">
+  <div class="wrap">
+    <div class="shead"><h2>Reflection</h2><div class="mono">What I learned and where I am heading</div></div>
+    <div class="refl">
+      <article><div class="mono">Final Year Project</div><h3>Learning how a mold works by designing one</h3>
+        <p>The hardest part was imagining that at some point we would have an actual mold. At the start it was calculations and sketches, and I had to keep working out how a mold really works, part by part, until we had designed one ourselves.</p>
+        <p>It tied my courses together: polymer flow set the runner and gate sizes, and mechanics of materials became a full stress study in ANSYS. One result looked like a failure, a 1,350 MPa hotspot, and turned out to be a modelling artifact, which taught me to question a simulation before trusting it.</p>
+        <p>Several times we ran into small issues, and our advisors' guidance changed how we approached them. INDEVCO's preference for a family mold shaped the layout from the start.</p></article>
+      <article><div class="mono">MECH 682 · Cool Beirut</div><h3>Finding out how much I like HVAC</h3>
+        <p>This project showed me how much I enjoy HVAC work. Heat transfer stopped being equations and became something people feel: street trees lowered heat stress far more than they lowered air temperature, and one glazing choice cut the cooling load by about a fifth.</p>
+        <p>It is the project that decided what I want to work in.</p></article>
+      <article><div class="mono">MECH 674 · The Apples Are the Battery</div><h3>Energy transfer as a way to solve real problems</h3>
+        <p>This project taught me that energy transfer can solve many of the problems the world is facing. A cold room full of fruit can store solar energy much as a battery does, and that kind of thinking applies well beyond one farm in Lebanon.</p>
+        <p>It also taught me to report an honest result: our own idea came second to a small battery, and we said so.</p></article>
+      <article><div class="mono">MECH 421 · Speed boat</div><h3>Builds rarely go to plan</h3>
+        <p>Our 3D-printed mold failed and we replaced it with a CNC-machined wooden one. Later a converter failed and damaged an Arduino, so we rewired the circuit to run without it. I learned that recovering from a failure is part of the design work.</p></article>
+      <article><div class="mono">Other perspectives</div><h3>Listening to the people who use the design</h3>
+        <p>On the waste separation trolley we showed our printed model to a member of the janitorial staff, the person who would actually push it. On the Arc wearable, testers' feedback added new features to the app. Both showed me that the user sees things the designer misses.</p></article>
+      <article><div class="mono">Strengths and challenges</div><h3>Where I am strong, and what I am working on</h3>
+        <p><b>Strength:</b> CAD. SolidWorks modeling was my main role on the microcar, the stair trolley, the morphing wing, the waste trolley and the mold.</p>
+        <p><b>Challenge:</b> I sometimes misunderstand things at first. Early in my Final Year Project I did not have a clear picture of how a mold works, and it took our advisors' guidance and working through the design part by part to get there. I am learning to ask and check my understanding early.</p></article>
+      <article><div class="mono">Transfer</div><h3>Skills I carried from one project to the next</h3>
+        <p>I first used SolidWorks on the microcar and the stair trolley in 2025, and in my Final Year Project I used it to rebuild the mold as native parts. ANSYS was part of the morphing wing project, and on the mold I ran the full structural study in it myself.</p></article>
+      <article><div class="mono">Where I am heading</div><h3>A career in HVAC</h3>
+        <p>After graduation I want to work in HVAC. The simulation habits from Cool Beirut, the energy and cost thinking from the cold-storage study, and the design discipline from the mold are what I plan to take with me.</p></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px}
+.about p{margin:0 0 14px;max-width:62ch}
+.about dl{margin:0;border-top:1.5px solid var(--ink)}
+.about dt{font:500 .7rem/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding-top:12px}
+.about dd{margin:4px 0 0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+@media (max-width:760px){.about{grid-template-columns:1fr}}
+</style>
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="shead"><h2>About</h2></div>
+    <div class="about">
+      <div>
+        <p>I study mechanical engineering at the American University of Beirut, in the Bachelor of Engineering program.</p>
+        <p>My project work covers mechanical design and CAD, polymer processing and mold design, smart materials and sensing, thermal analysis, numerical optimization and experimental testing. Most of it is team work, so each project sheet separates what the team produced from what I did myself.</p>
+        <p>I am looking for an engineering internship, with a particular interest in HVAC, automotive engineering and hands-on technical work.</p>
+      </div>
+      <dl>
+        <dt>Education</dt><dd>B.E. Mechanical Engineering, American University of Beirut.</dd>
+        <dt>Final Year Project</dt><dd>Injection mold for DMA test specimens, in collaboration with INDEVCO Plastics.</dd>
+        <dt>Activities</dt><dd>AUB Outdoors, security team member, 2025. Recognized as team MVP.</dd>
+        <dt>Based in</dt><dd>Beirut, Lebanon</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.contact h2{font-size:clamp(2rem,6vw,3.4rem);text-transform:uppercase;max-width:14ch}
+.mail{font:500 clamp(1rem,3.6vw,1.4rem)/1.2 var(--mono);color:var(--accent);word-break:break-all}
+footer{padding:22px 0 40px;color:var(--mute);font-size:.8rem}
+</style>
+<section class="block" id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2>Open to engineering internships</h2>
+      <div>
+        <div class="mono">Email</div>
+        <a class="mail" href="mailto:mff22@mail.aub.edu">mff22@mail.aub.edu</a><br>
+        <a class="mail" href="mailto:mohamadff05@gmail.com">mohamadff05@gmail.com</a>
+        <div class="mono" style="margin-top:14px">Phone</div>
+        <a class="mail" href="tel:+96178954594">+961 78 954 594</a>
+        <div style="color:var(--mute);margin-top:6px">Beirut, Lebanon</div>
+      </div>
+    </div>
+    <p style="margin:18px 0 0"><a class="btn" href="cv/Mohamad-Fawaz-CV.pdf" target="_blank" rel="noopener">View CV (PDF)</a></p>
+  </div>
+</section>
+</main>
+
+<style>
+#projectView{display:none}
+.phead{padding:34px 0 28px;border-bottom:1.5px solid var(--ink)}
+.back{font:500 .78rem/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;text-decoration:none;color:var(--mute)}
+.back:hover{color:var(--accent)}
+.phead-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 26px;align-items:start;margin-top:22px}
+.sheetno{font:700 clamp(4rem,14vw,8rem)/.8 var(--display);color:var(--accent)}
+.phead h1{font-size:clamp(2rem,6vw,3.6rem);text-transform:uppercase;margin-bottom:12px}
+.phead .sub{color:var(--mute);margin:0 0 12px;max-width:64ch}
+.meta{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:.85rem;color:var(--mute);align-items:center}
+.pbody{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;padding:36px 0 20px}
+.pbody>*{min-width:0}
+.pbody section{margin-bottom:36px}
+.pbody h2{font-size:1.55rem;text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline}
+.pbody h2 i{font:500 .72rem/1 var(--mono);color:var(--accent);font-style:normal}
+.pbody p{margin:0 0 12px;max-width:68ch}
+.pbody ul{margin:0;padding-left:20px;max-width:68ch}
+.pbody li{margin-bottom:6px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s;max-width:none}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);margin:0}
+ol.steps li::before{content:counter(s,decimal-leading-zero);font:500 .8rem/1.9 var(--mono);color:var(--accent)}
+ol.steps b{display:block}
+.tw{overflow-x:auto;border:1px solid var(--line);background:var(--panel)}
+table.spec{border-collapse:collapse;width:100%;font-size:.9rem;min-width:460px}
+table.spec th,table.spec td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.spec th{font:500 .68rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mute);background:var(--bg)}
+table.spec td:nth-child(2){font-family:var(--mono);font-size:.84rem;font-variant-numeric:tabular-nums}
+table.spec tr:last-child td{border-bottom:0}
+.ev{font:500 .64rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.ev.measured{color:var(--ok)}.ev.model{color:var(--model)}.ev.req,.ev.design{color:var(--mute)}.ev.interim{color:var(--warn)}
+.mine{background:var(--accent-soft);border-left:3px solid var(--accent);padding:18px 20px}
+.mine ul{padding-left:18px}
+.side{position:sticky;top:76px;align-self:start;display:flex;flex-direction:column;gap:18px}
+.sbox{border:1px solid var(--line);background:var(--panel);padding:16px}
+.sbox h3{font:500 .7rem/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:10px}
+.sbox p{margin:0;font-size:.9rem}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools span{font:500 .75rem/1 var(--mono);border:1px solid var(--line);padding:5px 7px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.slot{aspect-ratio:4/3;border:1.5px dashed var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px;font-size:.8rem;color:var(--mute);gap:6px;background:repeating-linear-gradient(45deg,transparent 0 10px,color-mix(in srgb,var(--line) 35%,transparent) 10px 11px)}
+.shot{margin:0;border:1px solid var(--line);background:var(--panel)}
+.shot img,.shot video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.shot video{object-fit:contain;background:#e9e9ee}
+.shot img[src*="dwg"],.shot img[src*="fea"],.shot img[src*="cad"]{object-fit:contain;background:#fff}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,12,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:82vh;background:#fff}
+#lb p{color:#eee;margin:0;font-size:.9rem;text-align:center}
+#lb button{position:absolute;top:12px;right:12px;font:500 .8rem/1 var(--mono);background:#fff;color:#111;border:0;padding:10px 12px;cursor:pointer}
+.shot figcaption{font-size:.78rem;color:var(--mute);padding:7px 9px;line-height:1.35}
+body.review .slot.rv{display:flex}
+.slot b{font:500 .62rem/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--warn)}
+.review-box{background:var(--warn-bg);color:var(--warn);border-left:3px solid var(--warn);padding:16px 18px}
+.review-box h2{border-color:currentColor;color:inherit}
+.review-box li{font-size:.9rem}
+.demo{border:1.5px solid var(--ink);background:var(--panel);padding:18px}
+.demo svg{width:100%;height:auto;display:block}
+.demo .ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;margin-top:10px;font-size:.85rem}
+.demo output{font-family:var(--mono);font-variant-numeric:tabular-nums;min-width:8ch;text-align:right}
+.demo input[type=range]{width:100%;accent-color:var(--accent)}
+.demo .cap{font-size:.8rem;color:var(--mute);margin:10px 0 0;max-width:none}
+.stl{height:min(62vw,400px);border:1px dashed var(--line);margin-top:4px;cursor:grab;touch-action:pan-y;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:.85rem}
+.stl canvas{display:block;width:100%;height:100%}
+.demo .filters{margin-bottom:10px}
+.readout{display:flex;gap:10px 24px;flex-wrap:wrap;font-family:var(--mono);font-size:.82rem;margin-top:10px}
+.readout b{color:var(--accent)}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:.78rem;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.pnav{display:flex;justify-content:space-between;gap:12px;padding:22px 0 40px;border-top:1px solid var(--line)}
+.pnav a{text-decoration:none;max-width:48%}
+.pnav a span{display:block}
+.pnav a b{font:600 1.2rem/1.15 var(--display)}
+.pnav a:hover b{color:var(--accent)}
+@media (max-width:860px){.pbody{grid-template-columns:1fr;gap:8px}.side{position:static;order:-1;margin-bottom:20px}.phead-grid{grid-template-columns:1fr}}
+</style>
+<main id="projectView" aria-live="polite"></main>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><button type="button" id="lbClose">Close</button><img id="lbImg" alt=""><p id="lbCap"></p></div>
+
+<footer><div class="wrap">Mohamad Fawaz · Mechanical Engineering · American University of Beirut. Figures on this site are labeled as measured, modeled or design values. Team results are credited to the team.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const CATS={mech:"Mechanical design & manufacturing",smart:"Smart materials",ctrl:"Sensors & controls",thermal:"Thermal & optimization",sus:"Sustainability",exp:"Experimental"};
+const EV={measured:"Measured",model:"Model prediction",req:"Requirement",design:"Design value",interim:"Interim, not final"};
+const PENDING="The original report, CAD and photos for this project have not been added yet, so this sheet states only what the course records support.";
+
+const P=[
+{id:"01",thumb:"mold-cad-closed",slug:"p01-injection-mold",title:"Precision multi-geometry injection mold for DMA specimens",course:"MECH 501/502 · Final Year Project",date:"2026–2027",sponsor:"INDEVCO Plastics",
+ status:["Ongoing · design validated in FEA","live"],cats:["mech","exp"],tools:["SolidWorks","ANSYS Workbench 2024 R1","Power-law flow model","Rotational rheometer","DSC","TGA"],
+ sum:"A ten-cavity family mold that makes net-shape tensile and flexural specimens from recycled polymers, redesigned and proven by structural FEA.",
+ sub:"Official title: Design of a Precision Multi-Geometry Injection Mold for DMA Test Specimens from Recycled Plastic Compounds.",
+ problem:["Dynamic mechanical analysis (DMA) needs small bars with consistent geometry. Cutting them by hand from molded plaques gives variable edges, dimensions and processing histories, which hurts repeatability.","The project designs a family mold that produces tensile and flexural specimens at net shape, sized for the PerkinElmer DMA 8000 at AUB, and has to prove the mold survives and stays shut on the sponsor's 380 kN machine."],
+ objectives:["Mold five tensile and five flexural specimens in one shot, ready to test without cutting","Hold specimen dimensions within ±2%","Balance the fill between cavities for both PET and LDPE","Keep the parting line closed on a 380 kN press","Keep every steel part at a safety factor of about 2 or more at the worst-case pressure"],
+ constraints:["Machine: 380 kN clamp, 240 mm between tie bars, mold height 80 to 270 mm","Polymer shrinkage, allowed for by scaling the cavities by 1.015","The flexural cavities sit on one side, so the melt load is off-centre","No flow-simulation licence was available, so flow is sized by calculation"],
+ method:[["Requirements and standards","Specimen geometry and tolerances set with the sponsor and against the DMA instrument and the relevant ASTM and ISO standards."],["Flow sizing","Runners and gates sized with a power-law viscosity model, then shot volume, fill time, pressure drop and clamp force."],["First design in CAD","A two-plate, cold-runner family mold in SolidWorks: 71 parts, 230 × 260 mm clamp plates, balanced runners, cooling, and a 29-pin ejector system."],["FEA of the first design (Rev B)","A mesh study, then the moving half alone, then both halves with the real clamp force and a frictionless parting contact. The model opened at 71 to 73 MPa, matching a hand calculation of 73.2 MPa within 3%."],["Finding the real problem","A 1,350 MPa hotspot was shown to be a modelling artifact: it quadrupled with mesh refinement and sat on an insert pocket whose inserts had been left out. The true limit was clamp force, and 42% of it was being spent on oversized runners."],["Redesign by calculation (Rev C)","Cavity pitch cut from 22 to 18 mm, runners rebalanced, the flexural gate deepened to half the wall, the sprue exit widened, pillars increased from 7 to 9, and the model rebuilt as 73 native SolidWorks parts."],["Proving Rev C in ANSYS","Operating point, opening ramp, worst-case pressure on a larger press, a friction check and a mesh check on a four times finer mesh."],["Next","A later revision was presented to the advisors on 30 November. Fabrication, molding trials at INDEVCO and DMA testing follow in spring 2027."]],
+ specs:[["Specimens per shot","10 (5 tensile + 5 flexural)","design"],["Flexural cavity","10.15 × 45.67 × 3.045 mm","design"],["Tensile cavity","5.075 × 30.45 × 1.015 mm","design"],["Mold size and mass","230 × 260 mm plates, about 80 kg","design"],["Projected area, Rev B to Rev C","5,380 to 4,569 mm²","design"],["Clamp force needed, Rev B to Rev C","411 to 323 kN, against 380 kN available","model"],["PET flow pressure, Rev B to Rev C","38.5 to 35.4 MPa","model"],["Fill balance PET / LDPE, Rev C","2.8% / 3.1% spread","model"],["Runner volume, Rev B to Rev C","16.2 to 10.2 cm³","design"],["Pillar peak stress at 70 MPa","279 to 249 MPa","model"],["Lowest safety factor at 70 MPa, Rev C","3.2","model"],["Lowest safety factor at 115.6 MPa, Rev C","2.2","model"],["Parting line opens at","71 to 76 MPa on the 380 kN press","model"],["Mesh check, 4× finer mesh","peak stress +4.5%, deformation +0.4%","model"]],
+ results:["Rev C needs 323 kN of clamp force by the team's method, inside the machine's 380 kN. The first design needed 411 kN.","Every steel part has a safety factor of at least 3.2 at the 70 MPa operating point and about 2 at the 115.6 MPa worst case. The results hold on a four times finer mesh.","One honest finding: Rev C still opens at about 71 to 76 MPa on this press, roughly where the first design did. The clamp, and not the steel, sets the process limit, so holding pressure should stay at or below 60 to 65 MPa.","These are simulation results. The mold has not been manufactured or tested yet. Open items are a flow simulation, the off-centre load, bolt preload, thermal and fatigue checks, and the machine interface."],
+ mine:["Carried out the structural FEA campaign in ANSYS Workbench: mesh study, single-half and two-half clamped models, opening-pressure ramps, friction and mesh checks","Traced the 1,350 MPa hotspot to a modelling artifact and removed it by modelling the inserts","Carried out the Rev C redesign by calculation and rebuilt it as native SolidWorks parts","Earlier in the term: the power-law constants and shot-volume and fill-time steps of the team's rheology guide, runner and gate dimensions, and the mold-design section of the team presentation"],
+ team:"Karim Abbani, Husni Younes, Mohamad Fawaz, Karim El Dana. Advisors: Dr Elie Mahfoud and Dr Samir Mustapha.",
+ images:[["mold-cad-closed","The mold closed (first design)"],["mold-cad-open","Mold open with the specimens ejected"],["mold-cad-cavities","Moving half: ten cavities and balanced runners"],["mold-cad-moving-exploded","Exploded view of the moving half"],["mold-cad-fixed-exploded","Exploded view of the fixed half"],["mold-fea-load","FEA setup: pressure on 265 cavity and runner faces"],["mold-fea-revb-half","Rev B moving half: deformation at 115.6 MPa"],["mold-fea-revb-clamped","Rev B, both halves clamped at 380 kN: deformation at 70 MPa"],["mold-fea-revc","Rev C, both halves with inserts: deformation at 70 MPa"]],
+ visuals:["Latest revision CAD","Machined mold","Molded specimens"],
+ demo:"visc",
+ notes:[]},
+
+{id:"02",thumb:"wing-cad-structure",slug:"p02-morphing-wing",title:"SMA-driven compliant morphing UAV wing",course:"MECH 617 · Smart materials and testing",date:"Spring 2026",
+ status:["Prototype printed · modeled","model"],cats:["smart","ctrl"],tools:["SolidWorks 2024","MATLAB","Simulink","ANSYS (thermal + structural)","3D printing (TPU, PLA)"],
+ sum:"A hinge-free trailing edge bent by opposing Nitinol wires inside a compliant TPU and PLA structure, designed, modeled and 3D printed.",
+ sub:"Replacing a UAV's hinged control surface with a compliant trailing edge driven by shape-memory alloy wires.",
+ problem:["Servos, hinges and linkages add weight, gaps and maintenance to a small UAV wing, and a hinged flap moves in discrete steps. This project investigates a trailing edge that changes shape smoothly instead.","The design uses antagonistic Nitinol shape-memory alloy (SMA) wires. Heating one wire by current makes it contract and bend the compliant section up or down, and the opposing wire acts as the restoring element."],
+ objectives:["Reach about ±10° of trailing-edge deflection with no hinge","Get both directions from SMA wires alone, with no return springs","Model the chain from wire temperature to force, strain and deflection","Design the structure for 3D printing and build a prototype"],
+ constraints:["SMA wires only contract when heated, so two opposing wires are needed","The stiffness order must be spar > rib > skin, and the SMA force must exceed the rib and skin resistance","Only the student version of ANSYS was available, which limits mesh size and has no full shape-memory material model"],
+ method:[["Concept and materials","Nitinol SM495 for the actuator, flexible TPU for the compliant ribs, stiffer PLA for the spars and a silicone elastomer for the skin."],["Geometry","NACA 2412 section with a 0.25 m chord. The morphing region starts at 70% of the chord and covers the aft 0.0625 m."],["Analytical model in MATLAB","Aerodynamic loads, SMA transformation strain, actuation force, bending moment and deflection as functions of temperature, using transformation temperatures of 15, 40, 45 and 70 °C."],["CAD","Ribs with a compliant lattice trailing edge, four spars, SMA wires and skin modeled in SolidWorks, with engineering drawings for each part."],["Prototype","Ribs printed in TPU and spars in PLA, then assembled, with channels for the SMA wires and wiring."],["Simulation","A coupled steady-state thermal and static structural study in ANSYS."],["Control concept","A closed-loop scheme in Simulink: a microcontroller sets PWM current to one wire at a time, with temperature, strain or resistance feedback."]],
+ specs:[["Airfoil","NACA 2412","design"],["Chord / span of the test section","0.25 m / 0.20 m","design"],["Morphing section","0.0625 m, starting at 0.175 m (70% chord)","design"],["SMA wire","Nitinol SM495, 0.0625 m long","design"],["Transformation temperatures used","Mf 15, Ms 40, As 45, Af 70 °C","design"],["Ribs / spars","TPU / PLA, 3D printed","design"],["Target deflection","±10°","req"],["Analytical trailing-edge travel","about 11 mm","model"],["Analytical strain","0.08","model"],["ANSYS deformation","0.237 mm","model"],["ANSYS strain","about 0.022","model"],["Printing material cost","$10 (TPU $2, PLA $8)","measured"]],
+ results:["The analytical model predicts about ±10° of deflection, roughly 11 mm of trailing-edge travel, within the SMA transformation range.","The wing structure was modeled, 3D printed in TPU and PLA, and assembled.","The ANSYS study gives only 0.237 mm of deformation, far below the analytical 11 mm. The report attributes the gap to a coarse mesh under the student licence and to modelling the SMA as a simple static load, not a shape-memory material, so the simulation is preliminary.","Not done yet: powered actuation of the printed wing, the control hardware, and wind-tunnel, response-time and fatigue tests. No weight or drag saving has been measured."],
+ mine:["My main part was the CAD work","Prepared five slides of the project presentation"],
+ team:"Fentahun Ayu, Celine Slim, Abdallah Issa, Mohamad Fawaz. Instructor: Dr Mohammad Harb.",
+ images:[["wing-cad-structure","Ribs, spars and SMA wires without the skin"],["wing-cad-assembled","The assembled wing in CAD"],["wing-cad-rib","Rib with skin, showing the compliant trailing edge"],["wing-cad-rib-profile","Rib profile with its compliant lattice"],["wing-cad-photo-printed","The 3D-printed wing structure, assembled"],["wing-cad-photo-parts","Printed spars and a TPU rib"],["wing-fea-deformation","ANSYS: total deformation of the wing"],["wing-dwg-hysteresis","SMA martensite fraction against temperature"],["wing-dwg-simulink","Simulink closed-loop deflection response"],["wing-dwg-assembly","Final assembly drawing"]],
+ visuals:["Wing deflecting under power"],
+ demo:"foil",
+ notes:[]},
+
+{id:"03",slug:"p03-posture-sensor",title:"Arc: posture-awareness wearable",course:"MECH 525 · Product design and development",date:"Fall 2026",
+ status:["Working prototype · user-tested","ok"],cats:["ctrl","mech"],tools:["CAD","3D printing (PLA, TPU)","ANSYS","Seeed XIAO nRF52840 Sense","Custom circuit board","Bluetooth web app"],
+ sum:"A 15 g pod worn on the upper back that buzzes when you hold a slouch or sit too long, with four holders and a companion app.",
+ sub:"A 15 g wearable pod that senses upper-back tilt, buzzes when a slouch is held, and nudges the wearer to get up after sitting too long.",
+ problem:["People slouch without noticing. In the team's survey of 68 people, 69.1% said they catch themselves slouching often, and 89.7% sit at least four hours a day. Braces are uncomfortable and reminders get ignored.","The brief was a product that notices for the user: small and light enough to forget, wearable with any clothing, and quiet unless a bad position is actually being held. Arc is a wellness device and makes no medical claims."],
+ objectives:["Detect a held slouch, not every lean forward","Remind the wearer to stand after a set sitting time","Be light enough that testers cannot feel it","Offer several ways to wear the same pod","Be repairable and recyclable"],
+ constraints:["Everything has to fit in a pod about 24 × 48 mm: board, battery, vibration motor and switch","The USB-C port must stay reachable for charging and for the necklace plug","The skin-side face needs rounded edges and thin walls","Printed in PLA and TPU for the prototype, with moulded parts planned for production"],
+ method:[["User research","A 68-person survey and expert interviews. The interviews agreed that a reminder should come only after a bad position has been held for a while."],["Sensing and logic","A motion sensor measures upper-back tilt. Setup records four poses, three seconds each, and places a personal slouch line between sitting tall and slouching. Past the line for longer than the chosen delay, the pod buzzes."],["Pod design","A stacked layout: battery and coin motor on the floor against the skin side, a thin deck above them, then the board and switch, then a snap-fit lid. USB-C is centred on the top edge."],["Electronics","A Seeed XIAO nRF52840 Sense provides the motion sensor, Bluetooth and USB-C charging. The team's own circuit board, made at AUB, carries the buzz driver and replaces hand-soldered wiring."],["Holders","Four ways to wear the same pod: a flexible TPU necklace that plugs into the USB-C port and closes with a magnetic clasp, a strap hub, a collar clip and a skin film. Each holder was checked with a stress simulation in ANSYS and pull-tested by hand."],["App","A web app that talks to the pod over Bluetooth: calibration, a live posture view, daily goals with points, and team challenges that testers asked for."],["Testing","Worn by more than ten testers between 14 and 23 November 2026."]],
+ specs:[["Pod mass","15 g","measured"],["Pod size","about 24 × 48 × 13.5 mm","design"],["Battery life","over 12 hours per charge in testing","measured"],["Board","Seeed XIAO nRF52840 Sense","design"],["Battery","220 mAh LiPo, plug-connected","design"],["Haptic cue","10 × 2 mm coin vibration motor","design"],["Slouch delay","5, 10 or 30 s (30 s default), custom up to 30 min","design"],["Sitting reminder","30 min default, adjustable 20 to 60 min","design"],["Worn mass","about 21 g with the clip, 24 g with the necklace","measured"],["Necklace","one-piece TPU, 570 mm loop, magnetic clasp, 8.9 g","design"],["October prototype shell (v2 CAD)","24.0 × 46.4 × 12.8 mm, 1.4 mm walls, 6.2 g in PLA","design"],["Survey","68 respondents, 69.1% slouch often","measured"]],
+ results:["A working prototype: the pod senses posture, buzzes on a held slouch and on long sitting, and reports to the app over Bluetooth.","More than ten people tested it over ten days. Testers could not feel the pod while sitting or walking, and their feedback added points and team challenges to the app.","Designed for end of life: one recyclable plastic for the case, a battery that unplugs for replacement, and a paper box with no plastic tray.","The team's business estimate: a $50 price against about $14 cost per unit at 5,100 customers. These are low quotes and estimates, not orders.","Next steps the team set out: pre-orders to fund the moulds, injection-moulded cases and machine-assembled boards."],
+ mine:["I took part in working out the design concept with the team. The CAD was drawn by my teammate Elio Haddad", "In the team pitch I presented the impact and sustainability section"],
+ team:"Team 6: Elio Haddad, Husni Younes, Mark Anthony Matar, Mohamad Fawaz, Raphael El Beanie, Sami Harb. Instructor: Dr Samir Mustapha.",
+ videos:[["arc-pod","The pod taken apart, from the team pitch"]],
+ images:[["arc-pod-exploded","Exploded render of the pod"],["arc-holder-necklace","Holder: necklace"],["arc-holder-hub","Holder: strap hub"],["arc-holder-clip","Holder: collar clip"],["arc-holder-film","Holder: skin film"],["arc-app-today","The app's live posture screen"],["arc-box","Packaging concept"],["arc-cad-pod","October prototype CAD (v2) with its specification"],["arc-cad-exploded","Prototype CAD: exploded view"],["arc-cad-section","Prototype CAD: section through port, board and motor"],["arc-dwg-base","Prototype drawing: base"]],
+ visuals:["Photo of the real pod being worn"],
+ notes:[]},
+
+{id:"04",slug:"p04-microcar",title:"RC microcar",course:"MECH 421 · Mechanical design",date:"2025",
+ status:["Built","ok"],cats:["mech"],tools:["SolidWorks","Engineering drawings"],
+ sum:"A small motor-driven car designed part by part in SolidWorks, documented with dimensioned drawings and built.",
+ sub:"A small motor-driven car: full SolidWorks assembly, dimensioned drawings for each custom part, and a built vehicle.",
+ problem:["Design and build a small motor-driven car. Every custom part was modeled in SolidWorks, assembled digitally and documented with a dimensioned drawing before the car was built."],
+ method:[["Part modeling","Chassis, front and rear axle shafts, drive shaft, bearing holders, motor holder, motor and battery box modeled as separate SolidWorks parts."],["Assembly","All parts brought together in one SolidWorks assembly to check fit and layout."],["Drawings","Dimensioned drawings produced for the full assembly and for six parts: chassis, front shaft, rear shaft, drive shaft, bearing holder and motor holder."],["Build","The car was built with a flat chassis plate, axles running in bearing holders bolted under the plate, and a gear on the rear axle."]],
+ specs:[["Chassis length","250 mm","design"],["Chassis width at the axle mounts","80 mm and 70 mm","design"],["Chassis plate thickness","8 mm","design"],["Chassis material in CAD","PMMA (acrylic)","design"],["Motor","12 V DC","design"],["Gears","3D printed","design"],["Shafts and chassis as built","Made by hand in SRRB","design"],["Wheels","Taken from an existing toy","design"],["Rear axle shaft","Steel, 162 mm long, Ø10 mm, Ø7.9 mm ends","design"],["Front axle shaft","Steel, 152 mm long, Ø10 mm, Ø7.9 mm ends","design"],["Drive shaft","Steel, 200 mm long, Ø8 mm","design"],["Bearing holder","PMMA, 50 × 40 × 18 mm, Ø21.9 mm bearing seat","design"],["Motor holder","PMMA, R12.5 mm motor seat","design"]],
+ results:["The car was designed, documented and built, and it did well in a challenge with speed, drag and obstacle stages, getting through several stages and levels.","The CAD specifies an acrylic chassis. The car in the photos has a painted wooden chassis."],
+ mine:["My main part was the CAD: the SolidWorks model of the car and its parts"],
+ team:"Mohamad Fawaz, Simon Rizk, Karim Abbani and Ryan.",
+ images:[["car-photo-side","The built car"],["car-photo-top","Top view of the built car"],["car-photo-front","Axle running through the bearing holders"],["car-dwg-assembly","Assembly drawing"],["car-dwg-chassis","Chassis drawing"],["car-dwg-shaft-rear","Rear shaft drawing"],["car-dwg-shaft-front","Front shaft drawing"],["car-dwg-drive-shaft","Drive shaft drawing"],["car-dwg-bearing-holder","Bearing holder drawing"],["car-dwg-motor-holder","Motor holder drawing"]],
+ visuals:["Car running","Drivetrain close-up","CAD render of the assembly"],
+ notes:[]},
+
+{id:"05",thumb:"boat-hull-mold",slug:"p05-boat",title:"Radio-controlled speed boat",course:"MECH 421 · Speed boat competition",date:"November 2025",
+ status:["Built","ok"],cats:["mech","ctrl"],tools:["CAD","3-axis CNC machining","Fiberglass lay-up","3D printing","Arduino"],
+ sum:"A fiberglass V-hull boat built on a CNC-machined mold, with Arduino radio control of throttle and rudder.",
+ sub:"Design, fabrication and control of a lightweight fiberglass speed boat for the MECH 421 competition.",
+ problem:["Design and build a lightweight, fast boat for the MECH 421 speed boat competition. The hull had to be structurally efficient, low in drag and stable when turning.","The first plan, 3D-printed molds with a fully epoxy hull, failed in fabrication, so the team redesigned the process around a CNC-machined wooden mold and a fiberglass composite hull."],
+ objectives:["High structural efficiency at low weight","Low hydrodynamic drag","Stable, predictable maneuvering","A shape that can be manufactured accurately"],
+ constraints:["3D-printer build size ruled out the original mold, and an outsourced print also failed","Air bubbles in the laminate had to be repaired without starting again","Electronics had to fit inside the hull and stay dry"],
+ method:[["Hull design","Shallow V-shaped monohull with a sharp bow for clean water entry, a planing bottom that flattens toward the stern for lift, sharp chines for stability and turning, a wide midsection to reduce roll and a flat transom for clean water exit and efficient thrust."],["Mold","Hull mold carved from wood on a 3-axis CNC machine, sanded through 40, 60, 80, 100 and 120 grit, then cleaned with thinner and waxed as a release coat."],["Composite lay-up","Resin and hardener followed by a fiberglass layer, repeated three times, with each layer cured before the next."],["Finishing","Hull sanded through 40, 80, 180 and 240 grit to remove bubbles, level the surface and prepare it for sealing."],["Propulsion and steering","A brushless motor with an electronic speed controller drives a single propeller. A servo moves a 3D-printed rudder."],["Radio control","Two Arduino Uno boards linked by NRF24L01 radio modules: one in the boat, one in a handheld controller with two joysticks, one for throttle and one for steering. The controller sits in a 3D-printed enclosure."]],
+ specs:[["Hull form","Shallow V monohull, planing bottom, flat transom","design"],["Mold","Wood, 3-axis CNC machined","design"],["Laminate","3 layers of fiberglass and resin","design"],["Mold sanding sequence","40 → 60 → 80 → 100 → 120 grit","design"],["Hull sanding sequence","40 → 80 → 180 → 240 grit","design"],["Drive","Brushless motor, ESC, single propeller","design"],["Steering","Servo with 3D-printed rudder","design"],["Control","2 × Arduino Uno, NRF24L01 radio link, 2 joysticks","design"],["Power","Separate batteries for the boat and the controller","design"],["Rudder envelope, from the part file","9.0 × 66.4 × 64.5 mm","design"],["Controller box envelope, from the part file","120 × 35.5 × 70 mm","design"],["Transom rail plates","4 parts, 3 mm thick, 134 to 234 mm long. They hold the structure together and add support","design"]],
+ results:["The hull, drive, steering and radio control were built, the control circuit was completed and working, and the finished boat performed well.","Three problems were solved along the way. The 3D-printed mold approach failed and was replaced with the CNC wooden mold. Bubbles that formed after the second fiberglass layer were sanded open, refilled with fiberglass and resin, and sealed with a final resin coat. A step-down converter failed and damaged an Arduino, so the circuit was rewired to run without it, and the joystick shield was replaced with two separate joysticks.","Improvements the team identified: vacuum bagging and a gelcoat layer for the laminate, a mold sealer before waxing, an Arduino Nano and a single regulated Li-Po battery to save weight, and a modular internal layout for servicing."],
+ mine:["The team did not divide the project into fixed roles. All seven of us worked together on every stage: hull design, mold fabrication, fiberglass lay-up and finishing, and the electronics and controls."],
+ team:"Mohamad Fawaz, Husni Younes, Raphael El Beaine, Marc Abi Tayeh, Raghid El Kurdi, Karim Abbani, Naji Kharsa.",
+ demo:"stl",models:[["rudder","Rudder"],["controller-box","Controller box"],["controller-cover","Controller cover"],["transom-rail-1","Transom rail 1"],["transom-rail-2","Transom rail 2"],["transom-rail-3","Transom rail 3"],["transom-rail-4","Transom rail 4"]],
+ images:[["boat-cad-iso","CAD model of the hull"],["boat-cad-interior","CAD, hull interior"],["boat-cad-top","CAD, top view"],["boat-cad-side","CAD, side view"],["boat-cad-transom","CAD, transom view"],["boat-hull-mold","Fiberglass hull beside the CNC-machined wooden mold"],["boat-layup","Fiberglass lay-up curing"],["boat-cured","Cured fiberglass before trimming and sanding"],["boat-electronics","Arduino Uno and the step-down converter"]],
+ visuals:["Finished boat","Boat on the water","Handheld controller and rudder"],
+ notes:[]},
+
+{id:"06",thumb:"trolley-rear",slug:"p06-stair-trolley",title:"Stair-climbing trolley",course:"MECH 420 · Design project",date:"November 2025",
+ status:["Built and tested · FEA checked","ok"],cats:["mech"],tools:["SolidWorks","SolidWorks Simulation (FEA)","Steel fabrication"],
+ sum:"A welded steel hand trolley with curved-arm wheels for climbing stairs, checked with a stress analysis and built.",
+ sub:"A hand trolley that carries a load up and down stairs, modeled and stress-checked in SolidWorks, then built in steel.",
+ problem:["Ordinary hand trolleys stop at the first step. This project designs and builds a trolley that can carry a load across stairs, addressing load handling, mobility and the mechanical configuration."],
+ method:[["Configuration","A steel frame with a load platform and backrest, two handles, a pair of curved-arm stair-climbing wheels on a shared rear axle, and caster wheels under the platform."],["CAD","Full frame and wheel assembly modeled in SolidWorks."],["Stress analysis","Static study in SolidWorks Simulation with loads on the platform and the backrest, reading von Mises stress against yield and the resulting displacement."],["Fabrication","Frame welded from steel sections, plywood panels bolted on for the platform and backrest, then the trolley painted."]],
+ specs:[["Frame","Welded steel sections","design"],["Platform and backrest","Bolted plywood panels","design"],["Stair wheels","Curved-arm wheels on a shared rear axle","design"],["Load used in the analysis","About 40 kg","model"],["Peak von Mises stress","147.9 MPa","model"],["Yield strength of the frame material","351.6 MPa","model"],["Safety factor against yield","≈ 2.4","model"],["Maximum displacement","4.2 mm","model"]],
+ results:["The static study gives a peak stress of 147.9 MPa against a yield strength of 351.6 MPa, a safety factor of about 2.4, with a maximum displacement of 4.2 mm.","The trolley was built, painted and tested on real stairs. The photos show the finished unit and the stair-wheel assembly before painting."],
+ mine:["My main part was the CAD: the SolidWorks model of the trolley"],
+ images:[["trolley-front","The finished trolley"],["trolley-rear","Rear view: handles and stair-climbing wheels"],["trolley-wheels","Stair-wheel assembly before painting"],["trolley-fea-stress","FEA: von Mises stress, peak 147.9 MPa"],["trolley-fea-disp","FEA: displacement, peak 4.2 mm"]],
+ visuals:["Trolley climbing stairs","CAD model without analysis overlay"],
+ notes:[]},
+
+{id:"07",slug:"p07-irrigation",title:"Smart irrigation system",course:"MECH 430 · Instrumentation and measurements",date:"",
+ status:["Working prototype","ok"],cats:["ctrl","sus"],tools:["LabVIEW","NI myDAQ","PWM motor control","Analog sensing"],
+ sum:"A LabVIEW and myDAQ system that waters only when the soil is dry and the sun is low, with PWM pump control and safety overrides.",
+ sub:"Automated watering driven by live soil-moisture and sunlight readings, built on NI myDAQ and LabVIEW.",
+ problem:["Watering on a fixed schedule wastes water, and watering in strong sun loses more of it to evaporation. This system measures soil moisture and light and decides when, and how hard, to pump."],
+ objectives:["Water only when the soil is dry and sunlight is low","Scale pump speed to how dry the soil is","Warn the user before the pump starts","Give both a hardware and a software way to stop the system"],
+ constraints:["The pump draws more current than the myDAQ can supply","Soil-moisture readings vary with soil texture and mineral content, so thresholds need calibration","Fixed pump timing has to prevent continuous or unpredictable running"],
+ method:[["Sensing","A soil-moisture sensor on analog input AI0 and a 12 mm light-dependent resistor in a voltage divider on AI1."],["Decision logic","LabVIEW compares the light reading with a threshold and checks soil dryness. The pump is enabled only when the soil is dry and the light is low."],["Pump speed control","A formula node converts the moisture voltage to a PWM duty cycle between 0.01 and 0.99, output on counter CNT0."],["Power stage","The PWM signal switches a TIP120 transistor that drives the pump from an external 6 to 12 V supply. A 1N4007 flyback diode suppresses voltage spikes from the pump."],["User feedback","A buzzer sounds for 30 seconds before watering starts. Red, yellow and green LEDs show soil condition and system status."],["Safety and timing","A hardware toggle switch on DIO0 acts as an emergency stop and a virtual switch gives manual override. Watering runs for 30 seconds, followed by a 60-second pause."]],
+ specs:[["Controller","NI myDAQ with LabVIEW","design"],["Soil-moisture sensor","0–5 V analog output, on AI0","design"],["Light sensor","12 mm LDR, about 1 kΩ bright and over 10 kΩ dark, on AI1","design"],["Pump","Mini submersible, 6–12 V DC, about 80–120 L/h","design"],["Pump driver","TIP120 transistor, 5 A max collector current","design"],["PWM duty cycle range","0.01 – 0.99, on CNT0","design"],["Pre-watering warning","30 s buzzer","design"],["Watering cycle","30 s on, 60 s pause","design"],["Digital outputs","DIO1–DIO4: buzzer and three LEDs","design"],["Emergency stop","SPDT toggle switch on DIO0","design"]],
+ results:["The team built a functional model. Moisture thresholds were validated through repeated trials across different soil conditions.","Two problems were solved in the build. The pump could not be powered from the myDAQ, so an external supply and transistor stage were added. Wait blocks and structured timing loops were used so the pump did not run continuously.","Next steps the team proposed: remote control and data logging, solar power, and timing that adapts to weather data. No water saving was measured, so none is claimed."],
+ mine:["Hardware assembly and integration, with Jean Paul El Cid","LabVIEW software and control logic, with Jean Paul El Cid"],
+ team:"Mohamad Fawaz, Jean Paul El Cid, Carlos El Hadi, Michel Kardous.",
+ images:[["irrigation-dwg-flowchart","Control logic flowchart"]],
+ visuals:["Physical setup","Wiring diagram","LabVIEW front panel","LabVIEW block diagram"],
+ notes:[]},
+
+{id:"08",slug:"p08-heat-sink",title:"Staggered oblong-fin heat sink optimization",course:"MECH 510 · Mini Project 1",date:"October 2026",
+ status:["Measured and modeled","ok"],cats:["thermal","exp"],tools:["MATLAB","Neural network (ANN)","Golden-section search","Cyclic coordinate search","Exterior penalty method"],
+ sum:"Twelve measured fin layouts compared with a physics model and a neural network under a 10 Pa pressure-drop limit.",
+ sub:"Maximizing heat-sink effectiveness under a pressure-drop limit, with experiments, a physics model and a neural network.",
+ problem:["Find the staggered oblong-fin layout that gives the highest effectiveness without exceeding the allowed pressure drop, and check how far two different models can be trusted against measurements."],
+ objectives:["Maximize effectiveness at about 60 °C base temperature and 2.6 m/s inlet speed","Compare a physics-based optimum and a data-driven optimum with the measured designs"],
+ constraints:["Pressure drop below 10 Pa","Minimum fin clearance of 8 mm","Only twelve measured configurations to train and test on"],
+ method:[["Experiments","Twelve fin configurations measured. The unfinned reference heat flux was 355 W/m². Heat flux taken from the final 120-second window of each run."],["Physics model","Geometric fin count, corrected straight-fin efficiency and crossflow tube-bank correlations."],["Optimization","Cyclic coordinate search with a golden-section line search, with the constraints enforced by an exterior penalty."],["Neural network","Two hidden neurons, tanh and linear layers, Levenberg–Marquardt training. Eight designs for training, two for validation and two for testing."],["Comparison","Both predicted optima set against the measured data before choosing a design."]],
+ specs:[["Base temperature","≈ 60 °C","design"],["Inlet speed","2.6 m/s","design"],["Unfinned reference heat flux","355 W/m²","measured"],["Measured effectiveness range","7.335 – 13.445","measured"],["Measured pressure drop range","2.47 – 4.84 Pa","measured"],["Best measured (Sample 7)","Sx 10, Sy 10, L 22 mm → 13.445 at 4.18 Pa","measured"],["Physics-model candidate","Sx 30, Sy 8, L 40 mm, 10 fins → 21.860 at 9.992 Pa","model"],["ANN optimum","Sx 10, Sy 10, L 40 mm → 12.539 at 4.342 Pa","model"],["ANN test RMSE","1.026 effectiveness, 0.293 Pa","model"]],
+ results:["Sample 7 was the best measured design: effectiveness 13.445 at 4.18 Pa, well inside the 10 Pa limit.","The physics model's candidate predicts 21.860 right at the pressure limit, but the model overpredicts the measurements and that design was not built, so it is not validated.","The neural network's optimum predicts 12.539, below the best measured value.","Conclusion: keep Sample 7 as the evidence-backed design. No measured improvement from optimization is claimed."],
+ visuals:["Fin geometry drawing","Test rig photo","Model comparison plot","ANN diagram"],
+ demo:"heat",
+ mine:["This was a group project. My part was the simulation work"],
+ notes:[]},
+
+{id:"09",slug:"p09-urban-microclimate",title:"Cool Beirut: urban heat island, retrofit and outdoor cooling",course:"MECH 682 · Integrative building design for sustainability",date:"November 2026",
+ status:["Simulated · course winner","ok"],cats:["thermal","sus"],tools:["ENVI-met 6.0","OpenStudio 2.9","EnergyPlus 9.2"],
+ sum:"A linked ENVI-met and OpenStudio study of a Beirut apartment building: the heat-island energy penalty, seven retrofit measures, and street trees against shading canopies.",
+ sub:"A linked OpenStudio and ENVI-met assessment of an eight-storey residential building in Beirut and the block around it.",
+ problem:["Buildings respond to the air around them, and in a dense city that air is warmer than the weather-station data used for design. In Beirut's long, humid summer the urban heat island raises cooling demand indoors and heat stress in the street.","For one eight-storey, 14-apartment building the project answers three questions: how much energy the heat island costs, which retrofit measures save the most alone and together, and whether street trees or a shading canopy do more for people outside."],
+ objectives:["Quantify how much warmer the air in the block is than the weather file, and what that does to cooling energy","Test seven building retrofit measures one at a time and as a package","Compare street trees with an artificial shading canopy for pedestrian heat stress","Link the outdoor results back to the building's energy use"],
+ constraints:["The link is one-way: the microclimate drives the building model, and the building does not feed heat back to the street","The outdoor analysis covers one design day, 18 August","The baseline cooling system is at capacity on August evenings, which limits what the peak load can show"],
+ method:[["Building model","OpenStudio 2.9 with EnergyPlus 9.2: 2,380.5 m² of floor area, 121 thermal zones of which 57 are conditioned, and an envelope typical of older Lebanese stock with uninsulated block walls and single clear glazing."],["Microclimate model","ENVI-met 6.0 model of the surrounding 200 m × 200 m block on a 2 m grid, run for 24 hours on 18 August."],["Heat-island penalty","The air in the block compared with the forcing weather, then the building re-run with a weather file adjusted for the heat island."],["Retrofit measures","Cool wall and roof finishes, triple Low-E glazing, 25% smaller windows, overhangs, night ventilation and a more efficient VRF system, each alone and then all seven together."],["Outdoor interventions","Street trees and an artificial shading canopy simulated in ENVI-met and compared on air temperature, humidity and physiological equivalent temperature (PET) at pedestrian height."],["Closing the loop","Design-day building runs using weather files derived from the outdoor scenarios."]],
+ specs:[["Building","8 storeys, 14 apartments, 2,380.5 m²","design"],["Baseline energy use","105.4 kWh/m² per year, 43.5% of it cooling","model"],["Block air against forcing air","0.8 K warmer on average","model"],["Heat-island penalty in August","+6.1% site energy, +9.8% cooling electricity","model"],["Triple Low-E glazing","−21.1% cooling load, −8.6% site energy","model"],["Overhangs","−20.5% cooling load, −6.6% site energy","model"],["Seven-measure package","−26.2% site energy, −57.5% cooling electricity","model"],["Package against sum of single measures","8.2 percentage points less","model"],["Street trees, mean PET","−7.2 K","model"],["Shading canopy, mean PET","−3.4 K","model"],["Area in extreme heat stress","67% baseline, 25% with trees, 53% with canopy","model"],["Hours of extreme heat stress per day","6.7 baseline, 2.3 with trees, 4.9 with canopy","model"]],
+ results:["The team's project was one of three recognized by Eco Consulting and the AUB teaching team in the course design challenge, and it is published on the SERMED learning platform. Each member received a Certificate of Achievement for an outstanding project solution, signed by the course instructor, Prof. Nesreen Ghaddar, and by Maya Karkour, founder of Eco Consulting, on 27 November 2026.","A 2.0 K heat island raises August site energy by 6.1% and cooling electricity by 9.8%.","Controlling solar gain through the glass matters most: triple Low-E glazing and overhangs each cut the annual cooling load by about 21%. All seven measures together save 26.2% of site energy and 57.5% of cooling electricity, about a quarter less than adding the single savings would suggest, so packages have to be simulated as a whole.","Outside, trees barely change the air temperature (0.4 K) but lower the mean PET by 7.2 K, twice the effect of the canopy, and cut extreme heat stress at an average street location from 6.7 to 2.3 hours a day.","Trees plus the building package reduce the building's design-day energy use by 32.3%.","All results are simulations for one building and one design day, with no site measurements."],
+ mine:["I was responsible for the ENVI-met outdoor simulations: the baseline, vegetation and shading scenarios","As the report declares, the team set up and ran all simulations, and used an AI assistant with the course staff's permission to restructure the report, post-process the outputs and draft text and figures"],
+ team:"Group A: Mohamad Fawaz, Karim Abbani, Karim Ghalayini.",
+ images:[["cool-dwg-pet-trees","Pedestrian heat stress (PET) with street trees, four hours of 18 August"],["cool-dwg-pet-canopy","PET with the artificial shading canopy"],["cool-dwg-pet-change","Change in PET against the baseline: trees above, canopy below"],["cool-dwg-site","The ENVI-met block: baseline, vegetation and shading scenarios"],["cool-dwg-heat-stress","Heat stress through the day for the three scenarios"],["cool-dwg-reductions","Savings from each retrofit measure and the package"],["cool-dwg-baseline","Baseline monthly energy and cooling load"],["cool-dwg-uhi","Heat-island effect on August cooling"],["cool-dwg-building","The OpenStudio building model, before and after"],["cool-dwg-certificate","Certificate of Achievement for the MECH 682 design challenge, 27 November 2026. Signatures cropped out"]],
+ visuals:[],
+ demo:"cool",
+ link:["https://www.ser-med.com/course/enhance-building-energy-performance-and-urban-outdoor-comfort-for-beirut-current-and-future-climates","The challenge and its three winning projects on SERMED"],
+ notes:[]},
+
+{id:"10",thumb:"waste-cad-assembly",slug:"p10-waste-trolley",title:"Waste separation trolley",course:"ENMG 664 · Human-centered design",date:"Fall 2026",
+ status:["3D-printed prototype · user feedback","ok"],cats:["sus","mech"],tools:["SolidWorks","3D printing","Interviews and observation"],
+ sum:"A trolley for campus waste collection, designed from interviews with the people who do the work.",
+ sub:"Team Ecovision's redesign of waste collection on campus, built on field research.",
+ problem:["Campus waste collection is physically demanding and slow, and liquid in the bags makes it worse. The stakeholder was AUB's sustainability unit (SSU)."],
+ objectives:["Reduce physical effort and improve safety for the staff who handle waste","Make collection more efficient and convenient"],
+ constraints:["Bag removal, total weight, lid operation and odor all had to be considered in the concept"],
+ method:[["Field research","Interviews and observations with students, janitors, cafeteria staff and volunteers."],["Needs","Two need groups identified: physical effort and safety, and efficiency and convenience."],["Concept","A trolley with perforated waste storage that drains liquid into a separate, removable tank under the bin, with a hinged lid, a front hatch for taking the bag out and a push handle."],["Prototype progression","A first prototype, then a cardboard version, then a 3D-printed model at 1:5 scale printed as five parts, then a modeled version that adds a foot pedal."],["Feedback","The printed model was shown to a janitor, who understood how it works and reacted positively."]],
+ specs:[["Print kit","5 parts: body, lid, front hatch, tank, wheel","design"],["Print scale","1:5","design"],["Printed size, assembled","104 × 123 × 185 mm","design"],["Liquid tank, printed","43 × 38 × 41 mm","design"]],
+ results:["A 3D-printed trolley model was shown to a member of the janitorial staff, who understood the function and responded positively.","This is early user feedback on a scale model. It is not a performance test."],
+ mine:["My main part was the CAD of the trolley","Presented the trolley in the team's final presentation: how it works, how it evolved and the final plan"],
+ team:"Team Ecovision: Mohamad Fawaz, Odai Drak el Sibai, Mohamad Ghosh, Gio Semaan.",
+ demo:"stl",modelNote:"These are the 1:5 scale print files, so the sizes shown are one fifth of full scale.",models:[["waste-assembly","Assembled trolley"],["waste-body","Body and frame"],["waste-lid","Lid"],["waste-hatch","Front hatch"],["waste-tank","Liquid tank"],["waste-wheel","Wheel"]],
+ images:[["waste-cad-assembly","The trolley assembled from its print files: lid, front hatch, frame and liquid tank"],["waste-cad-body","Body and frame, rear view with the push handle"],["waste-cad-tank","The removable liquid tank"]],
+ visuals:["Photo of the 3D-printed prototype","Version with the foot pedal","Journey map"],
+ notes:[]},
+
+{id:"11",thumb:"apples-dwg-december",slug:"p11-apples-battery",title:"The Apples Are the Battery: solar cold storage",course:"MECH 674 · Energy Economics and Policy",date:"Fall 2026–2027",
+ status:["Simulated · economic study","model"],cats:["thermal","sus"],tools:["Python season model","EnergyPlus","PVGIS","HOMER Pro","Excel","AHP decision matrix"],
+ sum:"Can 1,000 tonnes of cold apples replace the battery of a solar cold store on six hours of grid a day? A season simulation, economics and decision analysis.",
+ sub:"A techno-economic study of a Lebanese apple cold store: can the thermal mass of the fruit replace the lithium battery of a solar system?",
+ problem:["An apple cold store in the Bekaa has to hold its fruit at 0 to 1 °C from September to April on about six hours of state electricity a day. A diesel generator covers the rest, and diesel roughly doubled in price in a year. For one 1,000-tonne room the simulated cost is about $26,200 a season, 84% of it diesel and generator upkeep.","The usual fix is solar panels with a lithium battery, and the battery is the costly part. The project tests another idea: cool hard while the sun shines and let the fruit itself carry the night. One thousand tonnes of apples store 1,058 kWh of cold for every degree."],
+ objectives:["Build and check a model of the room, fruit, refrigeration plant and energy supply over a whole storage season","Size each option for its own lowest cost and find how much battery the fruit can replace","Find which inputs decide the answer","Compare the options with NPV, IRR, payback and benefit-cost ratio, and test them against uncertainty","Choose with a decision matrix covering economic, technical, social and environmental criteria"],
+ constraints:["No freezing: air leaving the cooling coil never below −1.5 °C","Mean fruit temperature between 0 and 1 °C","Fruit temperature changes by no more than 0.7 K in a day","About 45 kWp of solar fits on the roof"],
+ method:[["Scenario","One 25 × 20 × 9 m room at Saadnayel in the central Bekaa, filled with 40 t a day from 15 September and emptied from January to April. Weather from PVGIS typical-year files."],["Season model","A Python model that steps through the season in 10-minute steps, 33,120 in all: weather, each day's batch of fruit, an R-404A refrigeration cycle map, the solar array, storage, the state grid and the generator."],["Options","Five options and two reference cases: today's system, fan speed control, solar alone, solar with a lithium battery, solar with the fruit as the battery, solar with a phase-change cold store, and a hybrid."],["Sizing and parametric study","Every combination of array and battery size simulated to find each option's cheapest design, then the coil-air limit, fruit cooling time, grid hours, loading practice and site varied."],["Cross-checks","The same room in EnergyPlus, the solar yield in PVGIS and the solar-battery option in HOMER Pro."],["Economics","Constant 2026 dollars over 20 years at a 10.4% discount rate: equivalent annual cost, NPV, IRR, payback, incremental analysis and break-even values, plus 300 random draws of 18 uncertain inputs."],["Decision matrix","Eleven criteria in four groups, weighted by pairwise comparison with the Analytic Hierarchy Process, tested under three sets of weights."]],
+ specs:[["Fruit stored","1,000 t of apples","design"],["Cold stored in the fruit","1,058 kWh per K","model"],["Yearly cost today","$26,161","model"],["With fan speed control only","$20,821 ($5,000 investment)","model"],["Option 2: solar + battery","45 kWp + 50 kWh, $13,767 a year","model"],["Option 3: solar + apples as the battery","55 kWp + 10 kWh, $13,953 a year","model"],["Option 2 NPV, IRR, discounted payback","$102,699 · 41% · 3.0 years","model"],["Diesel, today to option 2","16,427 L to 4,175 L a season","model"],["CO₂, today to option 2","54.5 t to 16.2 t a season","model"],["Battery the fruit replaces","about 60 kWh","model"],["Cheapest in 300 random draws","battery 57%, apples 22%","model"],["Decision matrix score","battery 82, apples 58 (of 100)","model"],["Model against EnergyPlus","cooling energy 1.8% apart","model"],["Model against PVGIS","solar yield 2.9% lower","model"],["Model against HOMER Pro","diesel 1.5% apart, same least-cost size","model"]],
+ results:["Fan speed control alone cuts the yearly cost by a fifth for $5,000, because the fans use a third of the electricity and all of it returns as heat.","Solar with any kind of storage brings the cost to $13,800 to $14,300 a year, 45 to 47% below today, with diesel down 75% and CO₂ down 70% in the battery option.","The apples do work as a battery. The plant runs by day on solar, the fruit drifts up about 0.2 K overnight, and the generator runs on 29 days out of 195 after harvest. The fruit does the work of about 60 kWh of lithium battery.","It is not free. Charging the fruit in a few sunny hours needs the fans at full speed, so the option uses 28% more electricity and a larger array, and ends 1.4% dearer than the battery. The team's own idea came second, and the report says so.","Recommendation to the owner: fit speed-controlled fans, load fruit at dawn, install 45 kWp with a 50 kWh battery, and revisit fruit storage if batteries cost more than about $280 per kWh or the grid recovers.","All figures are simulation results for an assumed typical room. No site was measured, and equipment prices are assumptions within tested ranges."],
+ mine:["I worked across the whole project with the team, not on one section: the scenario and assumptions, the EnergyPlus, PVGIS and HOMER Pro cross-checks, and the review of the economics and the decision matrix","In the team's talk I presented the economic analysis, the decision matrix and the recommendations","As the report discloses, an AI assistant was used to search the literature, write and run the simulation code, produce the figures, build the workbook and draft the text"],
+ team:"Sami Harb, Alain Kanaan, Mohamad Fawaz. Submitted to Dr Carine Habchi.",
+ images:[["apples-dwg-system","The system and the options compared"],["apples-dwg-cost","Yearly cost of each case"],["apples-dwg-december","One week in December: the fruit as the battery"],["apples-dwg-tradeoff","Battery against apples, and what decides"],["apples-dwg-economics","Economic indicators and the 300 draws"],["apples-dwg-decision","Decision matrix"]],
+ visuals:[],
+ demo:"apples",
+ notes:[]}
+];
+
+const SKILLS=[["SolidWorks","3D parts, assemblies and drawings",["01","02","04","06","10"]],["ANSYS","Structural analysis",["01","02","03"]],["MATLAB","Modeling and optimization",["02","08"]],["Simulink","Dynamic system models",["02"]],["LabVIEW / MyDAQ","Data acquisition and control",["07"]],["ENVI-met","Outdoor microclimate simulation",["09"]],["OpenStudio","Building energy models",["09"]],["EnergyPlus","Building energy simulation",["09","11"]],["HOMER Pro","Hybrid power system sizing",["11"]],["Python","Good working knowledge, from a dedicated programming course (EECE 230)",[]],["Excel","Economic analysis workbooks",["11"]]];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+/* NACA 4-digit section with a smoothly bent trailing edge */
+function naca(x,d){const m=.02,p=.4,t=.12;
+  const yt=5*t*(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1015*x**4);
+  let yc=x<p?m/p/p*(2*p*x-x*x):m/(1-p)**2*((1-2*p)+2*p*x-x*x);
+  if(x>.75)yc-=Math.tan(d*Math.PI/180)*(x-.75)**2/.25;
+  return[yc+yt,yc-yt,yc];}
+function foilPath(d,X,Y){let up=[],lo=[];for(let i=0;i<=80;i++){const x=(1-Math.cos(Math.PI*i/80))/2,[u,l]=naca(x,d);up.push(X(x).toFixed(1)+","+Y(u).toFixed(1));lo.push(X(x).toFixed(1)+","+Y(l).toFixed(1));}
+  return"M"+up.join("L")+"L"+lo.reverse().join("L")+"Z";}
+/* home */
+let filter="all";
+function renderFilters(){const el=$("#filters");
+  el.innerHTML=[["all","All"],...Object.entries(CATS)].map(([k,v])=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${k===filter}">${v}</button>`).join("");}
+function thumb(p){if(p.thumb||p.images){const t=p.thumb||p.images[0][0];return`<img class="thumb${/dwg|cad|fea/.test(t)?" fit":""}" src="img/${t}.jpg" alt="" loading="lazy"><span class="fig">FIG. ${p.id}</span>`;}
+  if(p.demo==="foil"){const X=x=>20+x*280,Y=y=>95-y*280;return`<svg class="thumb" viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#fff"/><path d="${foilPath(0,X,Y)}" fill="none" stroke="#9aa0a3" stroke-dasharray="4 3"/><path d="${foilPath(9,X,Y)}" fill="#f3e4e8" stroke="#1b1e21" stroke-width="1.6"/><line x1="${X(.75)}" x2="${X(.75)}" y1="40" y2="140" stroke="#7a1632" stroke-dasharray="3 3"/></svg><span class="fig">SCHEMATIC</span>`;}
+  return"";}
+function card(p){return`<a class="card" href="#${p.slug}">${thumb(p)}<div class="row"><span class="num">${p.id}</span><span class="pill ${p.status[1]}">${p.status[0]}</span></div><h3>${esc(p.title)}</h3><div class="mono">${esc(p.course)}${p.date?" · "+p.date:""}</div><p>${esc(p.sum)}</p><div class="cats">${p.cats.map(c=>CATS[c]).join(" · ")}</div></a>`;}
+function renderGrid(){const list=P.filter(p=>filter==="all"||p.cats.includes(filter));
+  $("#grid").innerHTML=list.map(card).join("");
+  $("#count").textContent=filter==="all"?"Showing all 11 projects":`Showing ${list.length} of 11 projects in ${CATS[filter]}`;}
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filter=b.dataset.f;renderFilters();renderGrid();});
+function renderSkills(){$("#skillGrid").innerHTML=SKILLS.map(([n,d,ids])=>`<div class="skill"><b>${n}</b><small>${d}</small>${ids.map(i=>{const p=P.find(x=>x.id===i);return`<a href="#${p.slug}" title="${esc(p.title)}">Sheet ${i}</a>`;}).join("")||""}</div>`).join("");}
+
+/* project page */
+function sec(n,title,html){return html?`<section><h2><i>${n}</i>${title}</h2>${html}</section>`:"";}
+function ul(a){return a&&a.length?"<ul>"+a.map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>":"";}
+function ps(a){return a?a.map(x=>`<p>${esc(x)}</p>`).join(""):"";}
+function demoHTML(k){
+  if(k==="foil")return`<div class="demo"><svg id="foilSvg" viewBox="0 0 700 250" role="img" aria-label="Airfoil with adjustable trailing-edge deflection"></svg>
+   <div class="ctl"><label for="foilRange">Trailing-edge deflection</label><input id="foilRange" type="range" min="-10" max="10" step="0.5" value="6"><output id="foilOut" for="foilRange"></output></div>
+   <div class="readout" id="foilRead"></div>
+   <p class="cap">Schematic drawn from the NACA 2412 equations with the aft 25% bent smoothly. It illustrates the concept and the ±10° predicted range. It is not simulation output.</p></div>`;
+  if(k==="visc")return`<div class="demo"><svg id="viscSvg" viewBox="0 0 640 340" role="img" aria-label="Log-log plot of viscosity against shear rate for a power-law fluid"></svg>
+   <div class="ctl"><label for="kRange">Consistency K</label><input id="kRange" type="range" min="2.5" max="4.5" step="0.05" value="3.7"><output id="kOut" for="kRange"></output>
+   <label for="nRange">Power-law index n</label><input id="nRange" type="range" min="0.2" max="1" step="0.01" value="0.35"><output id="nOut" for="nRange"></output></div>
+   <div class="readout" id="viscRead"></div>
+   <p class="cap">Example values, not measured project data. The explorer shows the model used for runner and gate sizing: a lower n means the melt thins faster as it is sheared. The shaded band is the 10² to 10⁴ s⁻¹ range used for the fit.</p></div>`;
+  if(k==="heat"){const X=v=>70+v*50,Y=v=>300-v*11;
+   return`<div class="demo"><svg viewBox="0 0 640 350" role="img" aria-label="Effectiveness against pressure drop for the measured range and three designs">
+   <g stroke="var(--line)">${[0,4,8,12,16,20,24].map(v=>`<line x1="70" x2="620" y1="${Y(v)}" y2="${Y(v)}"/>`).join("")}</g>
+   <g font-family="IBM Plex Mono,monospace" font-size="12" fill="var(--mute)">${[0,4,8,12,16,20,24].map(v=>`<text x="62" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join("")}${[0,2,4,6,8,10].map(v=>`<text x="${X(v)}" y="318" text-anchor="middle">${v}</text>`).join("")}
+   <text x="345" y="342" text-anchor="middle">Pressure drop, Pa</text><text transform="translate(18,170) rotate(-90)" text-anchor="middle">Effectiveness</text></g>
+   <rect x="${X(2.47)}" y="${Y(13.445)}" width="${X(4.84)-X(2.47)}" height="${Y(7.335)-Y(13.445)}" fill="var(--ok)" opacity=".16"/>
+   <rect x="${X(2.47)}" y="${Y(13.445)}" width="${X(4.84)-X(2.47)}" height="${Y(7.335)-Y(13.445)}" fill="none" stroke="var(--ok)" stroke-dasharray="4 3"/>
+   <line x1="${X(10)}" x2="${X(10)}" y1="${Y(24)}" y2="${Y(0)}" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/>
+   <text x="${X(10)-6}" y="${Y(24)+12}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="12" fill="var(--accent)">10 Pa limit</text>
+   <circle cx="${X(4.18)}" cy="${Y(13.445)}" r="7" fill="var(--ok)"/>
+   <rect x="${X(4.342)-5}" y="${Y(12.539)-5}" width="10" height="10" fill="none" stroke="var(--model)" stroke-width="2.5" transform="rotate(45 ${X(4.342)} ${Y(12.539)})"/>
+   <rect x="${X(9.992)-6}" y="${Y(21.86)-6}" width="12" height="12" fill="none" stroke="var(--model)" stroke-width="2.5"/>
+   <g font-family="Times New Roman,Times,serif" font-size="13" fill="var(--ink)"><text x="${X(4.18)-12}" y="${Y(13.445)-12}" text-anchor="end">Sample 7 · 13.445</text><text x="${X(4.342)+14}" y="${Y(12.539)+16}">ANN · 12.539</text><text x="${X(9.992)-14}" y="${Y(21.86)+4}" text-anchor="end">Physics model · 21.860</text></g></svg>
+   <div class="legend"><span><i style="background:var(--ok)"></i>Measured: best design and range of all 12 samples</span><span><i style="border:2px solid var(--model)"></i>Predicted, not built</span></div>
+   <p class="cap">The physics model's candidate sits right at the limit and far above anything measured, which is why it was not adopted.</p></div>`;}
+  if(k==="apples"){const C=[["Today",0,4063,18891,3207],["Fan control",685,2804,14551,2782],["Solar only",3464,2021,9539,1874],["2 Battery",6282,1933,4801,751],["3 Apples",6689,2422,4244,599],["4 Cold store",7307,2552,3907,577],["5 Hybrid",7094,2484,3994,551]],col=["var(--model)","var(--mute)","var(--accent)","var(--ink)"],Y=v=>290-v/100,bw=52;
+   return`<div class="demo"><svg viewBox="0 0 640 340" role="img" aria-label="Stacked bars of equivalent annual cost for the seven cases">
+   <g stroke="var(--line)">${[0,5,10,15,20,25].map(v=>`<line x1="62" x2="630" y1="${Y(v*1000)}" y2="${Y(v*1000)}"/>`).join("")}</g>
+   <g font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--mute)">${[0,5,10,15,20,25].map(v=>`<text x="56" y="${Y(v*1000)+4}" text-anchor="end">$${v}k</text>`).join("")}</g>
+   ${C.map((c,i)=>{const x=74+i*80;let y=0,o="";for(let k=1;k<5;k++){o+=`<rect x="${x}" y="${Y(y+c[k])}" width="${bw}" height="${c[k]/100}" fill="${col[k-1]}"/>`;y+=c[k];}
+     return o+`<text x="${x+bw/2}" y="${Y(y)-6}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--ink)">$${(Math.round(y/100)/10).toFixed(1)}k</text><text x="${x+bw/2}" y="308" text-anchor="middle" font-family="Times New Roman,Times,serif" font-size="11" fill="var(--ink)">${c[0]}</text>`;}).join("")}
+   <text x="346" y="332" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--mute)">Equivalent annual cost, $ per year (20 years, 10.4%)</text></svg>
+   <div class="legend"><span><i style="background:var(--model)"></i>New equipment</span><span><i style="background:var(--mute)"></i>State electricity</span><span><i style="background:var(--accent)"></i>Diesel</span><span><i style="background:var(--ink)"></i>Generator upkeep and wear</span></div>
+   <div class="ctl"><label for="dtRange">Fruit warms overnight by</label><input id="dtRange" type="range" min="0" max="0.7" step="0.05" value="0.2"><output id="dtOut" for="dtRange"></output></div>
+   <div class="readout" id="dtRead"></div>
+   <p class="cap">Costs are the report's simulation results. The slider applies Q = m·c·ΔT to 1,000 t of apples at 3,810 J/kg·K, up to the 0.7 K daily limit used in the study.</p></div>`;}
+  if(k==="cool")return`<div class="demo"><div class="filters" id="coolTabs" role="group" aria-label="Choose a metric"></div><svg id="coolSvg" viewBox="0 0 640 330" role="img" aria-label="Reduction from each retrofit measure"></svg>
+   <p class="cap">Annual reductions against the baseline, from the report's results table. The package saves less than the sum of its parts because several measures cut the same solar gain.</p></div>`;
+  if(k==="stl")return`<div class="demo"><div class="filters" id="stlTabs" role="group" aria-label="Choose a part"></div><div id="stlHost" class="stl"></div>
+   <div class="readout" id="stlRead"></div>
+   <p class="cap">Geometry converted from the project's STL part files. Drag to rotate. Sizes are read from each file's geometry. ${P.find(q=>q.demo==="stl"&&location.hash.slice(1)===q.slug)?.modelNote||""}</p></div>`;
+  return"";}
+function renderProject(p){const i=P.indexOf(p),prev=P[(i+P.length-1)%P.length],next=P[(i+1)%P.length];let n=0;const N=()=>String(++n).padStart(2,"0");
+  const specs=p.specs?`<div class="tw"><table class="spec"><thead><tr><th>Parameter</th><th>Value</th><th>Basis</th></tr></thead><tbody>${p.specs.map(([a,b,c])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td><td><span class="ev ${c}">${EV[c]}</span></td></tr>`).join("")}</tbody></table></div>`:"";
+  const oc=(p.objectives||p.constraints)?(p.objectives?`<p><b>Objectives</b></p>${ul(p.objectives)}`:"")+(p.constraints?`<p style="margin-top:14px"><b>Constraints</b></p>${ul(p.constraints)}`:""):"";
+  const meth=p.method?`<ol class="steps">${p.method.map(([a,b])=>`<li><div><b>${esc(a)}</b>${esc(b)}</div></li>`).join("")}</ol>`:"";
+  const demoTitle={foil:"Interactive: the morphing concept",visc:"Interactive: power-law viscosity",heat:"Measured against predicted",stl:"Interactive: the parts in 3D",apples:"Cost of each option, and the fruit as a store",cool:"Interactive: what each retrofit measure saves"}[p.demo];
+  const mine=p.mine?`<div class="mine">${ul(p.mine)}</div>`:`<div class="mine"><p style="margin:0">My individual role on this project is being confirmed and will be added here.</p></div>`;
+  const res=(p.results?ps(p.results):"")+(p.pending?`<p>${PENDING}</p>`:"");
+  $("#projectView").innerHTML=`<div class="phead"><div class="wrap"><a class="back" href="#work">← All projects</a>
+   <div class="phead-grid"><div class="sheetno">${p.id}</div><div><h1>${esc(p.title)}</h1><p class="sub">${esc(p.sub)}</p>
+   <div class="meta"><span class="pill ${p.status[1]}">${p.status[0]}</span><span>${esc(p.course)}</span>${p.date?`<span>${p.date}</span>`:""}${p.sponsor?`<span>Sponsor: ${p.sponsor}</span>`:""}</div></div></div></div></div>
+  <div class="wrap"><div class="pbody"><div>
+   ${sec(N(),"Engineering problem",ps(p.problem))}
+   ${sec(N(),"Objectives and constraints",oc)}
+   ${sec(N(),"Design methodology",meth)}
+   ${p.demo?sec(N(),demoTitle,demoHTML(p.demo)):""}
+   ${sec(N(),"Technical specifications",specs)}
+   ${sec(N(),"Results and status",res)}
+   ${sec(N(),"My contribution",mine)}
+   ${(p.images||p.videos)?sec(N(),"Gallery",`<div class="gal">${(p.videos||[]).map(([f,c])=>`<figure class="shot"><video src="img/${f}.mp4#t=0.1" muted loop playsinline controls preload="metadata" aria-label="${esc(c)}"></video><figcaption>${esc(c)}</figcaption></figure>`).join("")}${(p.images||[]).map(([f,c])=>`<figure class="shot"><button class="zoom" type="button" data-zoom="img/${f}.jpg" data-cap="${esc(c)}" aria-label="Enlarge: ${esc(c)}"><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy"></button><figcaption>${esc(c)}</figcaption></figure>`).join("")}${p.visuals.map(v=>`<div class="slot rv"><b>Image to be added</b>${esc(v)}</div>`).join("")}</div>`):""}
+   ${p.notes.length?`<section class="review-box rv"><h2>Needed from you</h2>${ul(p.notes)}</section>`:""}
+  </div><aside class="side">
+   <div class="sbox"><h3>Sheet</h3><p>${p.id} of 11<br>${esc(p.course)}${p.date?"<br>"+p.date:""}</p></div>
+   <div class="sbox"><h3>Areas</h3><p>${p.cats.map(c=>CATS[c]).join("<br>")}</p></div>
+   ${p.tools.length?`<div class="sbox"><h3>Software and methods</h3><div class="tools">${p.tools.map(t=>`<span>${esc(t)}</span>`).join("")}</div></div>`:`<div class="sbox rv"><h3>Software and methods</h3><p>Not recorded yet.</p></div>`}
+   ${p.team?`<div class="sbox"><h3>Team</h3><p>${esc(p.team)}</p></div>`:""}${p.link?`<div class="sbox"><h3>Published</h3><p><a href="${p.link[0]}" target="_blank" rel="noopener">${esc(p.link[1])}</a></p></div>`:""}
+  </aside></div>
+  <nav class="pnav" aria-label="Other projects"><a href="#${prev.slug}"><span class="mono">← Sheet ${prev.id}</span><b>${esc(prev.title)}</b></a><a href="#${next.slug}" style="text-align:right"><span class="mono">Sheet ${next.id} →</span><b>${esc(next.title)}</b></a></nav></div>`;
+  if(p.demo==="foil")initFoil();if(p.demo==="visc")initVisc();if(p.demo==="stl")initStl(p);if(p.demo==="cool")initCool();if(p.demo==="apples"){const r=$("#dtRange"),d=()=>{const v=+r.value;$("#dtOut").textContent=v.toFixed(2)+" K";$("#dtRead").innerHTML=`<span>Cold released with the plant off: <b>${Math.round(1058*v)} kWh</b></span><span>${v>0.5?"Above the 0.5 K largest daily change in the simulated season":"Within the range seen in the simulated season"}</span>`;};r.addEventListener("input",d);d();}}
+
+function initFoil(){const X=x=>40+x*620,Y=y=>120-y*620,r=$("#foilRange");
+  function draw(){const d=+r.value,down=d>0,flat=d===0;
+   const wire=(side)=>{let pts=[];for(let i=0;i<=12;i++){const x=.75+.2*i/12,[u,l]=naca(x,d);const y=side?u-.012*(1-(x-.75)*2.2):l+.012*(1-(x-.75)*2.2);pts.push(X(x).toFixed(1)+","+Y(y).toFixed(1));}return pts.join(" ");};
+   const hotU=!flat&&!down,hotL=!flat&&down;
+   $("#foilSvg").innerHTML=`<path d="${foilPath(0,X,Y)}" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <path d="${foilPath(d,X,Y)}" fill="var(--accent-soft)" fill-opacity=".5" stroke="var(--ink)" stroke-width="2"/>
+    <line x1="${X(.75)}" y1="40" x2="${X(.75)}" y2="190" stroke="var(--mute)" stroke-dasharray="3 4"/>
+    <polyline points="${wire(1)}" fill="none" stroke="${hotU?"var(--accent)":"var(--mute)"}" stroke-width="${hotU?4:2}"/>
+    <polyline points="${wire(0)}" fill="none" stroke="${hotL?"var(--accent)":"var(--mute)"}" stroke-width="${hotL?4:2}"/>
+    <g font-family="IBM Plex Mono,monospace" font-size="12" fill="var(--mute)"><text x="${X(.75)-8}" y="34" text-anchor="end">rigid section</text><text x="${X(.75)+8}" y="34">morphing section</text>
+    <text x="${X(.85)}" y="${Y(.1)}" text-anchor="middle" fill="${hotU?"var(--accent)":"var(--mute)"}">upper wire${hotU?" heated":""}</text>
+    <text x="${X(.85)}" y="${Y(-.085)}" text-anchor="middle" fill="${hotL?"var(--accent)":"var(--mute)"}">lower wire${hotL?" heated":""}</text></g>`;
+   $("#foilOut").textContent=(d>0?"+":"")+d.toFixed(1)+"°";
+   $("#foilRead").innerHTML=`<span>Direction: <b>${flat?"neutral":down?"down":"up"}</b></span><span>Heated wire: <b>${flat?"none":down?"lower":"upper"}</b></span><span>Tip travel on a 0.0625 m section: <b>${(62.5*Math.tan(Math.abs(d)*Math.PI/180)).toFixed(1)} mm</b> (geometry only)</span>`;}
+  r.addEventListener("input",draw);draw();}
+
+function initVisc(){const X=l=>70+(l-1)*135,Y=l=>290-l*52,sup=["⁰","¹","²","³","⁴","⁵"],kr=$("#kRange"),nr=$("#nRange");
+  function draw(){const K=10**+kr.value,n=+nr.value,eta=g=>K*g**(n-1);let pts=[];
+   for(let l=1;l<=5.001;l+=.1){const e=Math.log10(eta(10**l));if(e>=0&&e<=5)pts.push(X(l).toFixed(1)+","+Y(e).toFixed(1));}
+   $("#viscSvg").innerHTML=`<rect x="${X(2)}" y="${Y(5)}" width="${X(4)-X(2)}" height="${Y(0)-Y(5)}" fill="var(--accent-soft)" opacity=".7"/>
+    <g stroke="var(--line)">${[0,1,2,3,4,5].map(v=>`<line x1="70" x2="610" y1="${Y(v)}" y2="${Y(v)}"/>`).join("")}${[1,2,3,4,5].map(v=>`<line y1="${Y(0)}" y2="${Y(5)}" x1="${X(v)}" x2="${X(v)}"/>`).join("")}</g>
+    <g font-family="IBM Plex Mono,monospace" font-size="12" fill="var(--mute)">${[0,1,2,3,4,5].map(v=>`<text x="62" y="${Y(v)+4}" text-anchor="end">10${sup[v]}</text>`).join("")}${[1,2,3,4,5].map(v=>`<text x="${X(v)}" y="308" text-anchor="middle">10${sup[v]}</text>`).join("")}
+    <text x="340" y="332" text-anchor="middle">Shear rate, s⁻¹</text><text transform="translate(16,160) rotate(-90)" text-anchor="middle">Viscosity, Pa·s</text></g>
+    <polyline points="${pts.join(" ")}" fill="none" stroke="var(--accent)" stroke-width="3"/>
+    <circle cx="${X(3)}" cy="${Y(Math.min(5,Math.max(0,Math.log10(eta(1000)))))}" r="6" fill="var(--accent)"/>`;
+   $("#kOut").textContent=Math.round(K).toLocaleString();$("#nOut").textContent=n.toFixed(2);
+   $("#viscRead").innerHTML=`<span>η at 1000 s⁻¹: <b>${eta(1000).toFixed(0)} Pa·s</b></span><span>Slope on log axes: <b>${(n-1).toFixed(2)}</b></span><span>${n>.99?"Newtonian: no shear thinning":"Shear thinning"}</span>`;}
+  kr.addEventListener("input",draw);nr.addEventListener("input",draw);draw();}
+
+function initCool(){const D=[["Cool wall",2.55,5.8,8.4],["Cool roof",1.68,4.1,5.8],["Triple Low-E glazing",8.55,16.1,21.1],["Windows 25% smaller",3.83,8.2,11.2],["Overhangs",6.6,14.3,20.5],["Night ventilation",4.33,13.0,15.2],["VRF COP 4",6.9,15.6,0],["All seven together",26.2,57.5,59.1]],M=["Site energy","Cooling electricity","Cooling load"];let m=0;
+  function draw(){$("#coolTabs").innerHTML=M.map((t,i)=>`<button class="chip" type="button" data-m="${i}" aria-pressed="${i===m}">${t}</button>`).join("");
+   $("#coolSvg").innerHTML=`<g stroke="var(--line)">${[0,20,40,60].map(v=>`<line x1="${190+v*7}" x2="${190+v*7}" y1="10" y2="296"/>`).join("")}</g><g font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--mute)">${[0,20,40,60].map(v=>`<text x="${190+v*7}" y="314" text-anchor="middle">${v}%</text>`).join("")}</g>`+D.map((d,i)=>{const y=16+i*35,v=d[m+1],last=i===7;
+    return`<text x="182" y="${y+16}" text-anchor="end" font-family="Times New Roman,Times,serif" font-size="13" font-weight="${last?600:400}" fill="var(--ink)">${d[0]}</text><rect x="190" y="${y}" width="${Math.max(v*7,1)}" height="24" fill="${last?"var(--accent)":"var(--model)"}"/><text x="${196+v*7}" y="${y+16}" font-family="IBM Plex Mono,monospace" font-size="12" fill="var(--ink)">${v.toFixed(1)}%</text>`;}).join("");}
+  $("#coolTabs").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b){m=+b.dataset.m;draw();}});draw();}
+
+/* STL part viewer */
+let stlStop=null;
+function initStl(p){if(stlStop){stlStop();stlStop=null;}
+  const host=$("#stlHost"),tabs=$("#stlTabs"),read=$("#stlRead");let cur=0;
+  const drawTabs=()=>{tabs.innerHTML=p.models.map((m,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i===cur}">${m[1]}</button>`).join("");};drawTabs();
+  if(!window.THREE){host.textContent="The 3D viewer could not load here.";return;}
+  let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.textContent="This browser cannot show 3D graphics.";return;}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,5000),pivot=new THREE.Group(),inner=new THREE.Group();
+  inner.rotation.x=-Math.PI/2;pivot.add(inner);scene.add(pivot);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x555555,.85));const dl=new THREE.DirectionalLight(0xffffff,.75);dl.position.set(1,2,3);scene.add(dl);
+  pivot.rotation.set(.45,-.6,0);let alive=true,dirty=true;
+  const size=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=true;};
+  const loop=()=>{if(!alive)return;if(dirty){renderer.render(scene,cam);dirty=false;}requestAnimationFrame(loop);};
+  function show(i){cur=i;drawTabs();read.textContent="Loading part…";
+   fetch("models/"+p.models[i][0]+".json").then(r=>{if(!r.ok)throw 0;return r.json();}).then(m=>{if(!alive||cur!==i)return;
+    const n=m.i.length/3,pos=new Float32Array(n*9);
+    for(let k=0;k<m.i.length;k++){const j=m.i[k]*3;pos[k*3]=m.v[j];pos[k*3+1]=m.v[j+1];pos[k*3+2]=m.v[j+2];}
+    const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));g.computeVertexNormals();g.computeBoundingBox();
+    const s=new THREE.Vector3();g.boundingBox.getSize(s);g.center();g.computeBoundingSphere();
+    while(inner.children.length){const c=inner.children[0];inner.remove(c);c.geometry.dispose();c.material.dispose();}
+    inner.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0xb4bac0,roughness:.75,metalness:.05,side:THREE.DoubleSide})));
+    inner.add(new THREE.LineSegments(new THREE.EdgesGeometry(g,28),new THREE.LineBasicMaterial({color:0x7a1632})));
+    cam.position.set(0,0,g.boundingSphere.radius/Math.sin(16*Math.PI/180)*1.08);cam.far=cam.position.z*4;cam.updateProjectionMatrix();dirty=true;
+    const d=[s.x,s.y,s.z].sort((a,b)=>b-a).map(v=>v.toFixed(1)).join(" × ");
+    read.innerHTML=`<span>Part: <b>${p.models[i][1]}</b></span><span>Envelope: <b>${d} mm</b></span><span>${n.toLocaleString()} triangles</span>`;
+   }).catch(()=>{read.textContent="This part could not be loaded.";});}
+  tabs.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)show(+b.dataset.i);});
+  let drag=null;const el=renderer.domElement;
+  el.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];try{el.setPointerCapture(e.pointerId);}catch(_){}});
+  el.addEventListener("pointermove",e=>{if(!drag)return;pivot.rotation.y+=(e.clientX-drag[0])*.01;if(e.pointerType!=="touch")pivot.rotation.x=Math.max(-1.5,Math.min(1.5,pivot.rotation.x+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];dirty=true;});
+  const up=()=>{drag=null;};el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);
+  window.addEventListener("resize",size);
+  stlStop=()=>{alive=false;window.removeEventListener("resize",size);renderer.dispose();};
+  size();loop();show(0);}
+
+/* routing on plain hash names */
+function route(){const h=location.hash.slice(1),p=P.find(x=>x.slug===h);
+  $("#homeView").style.display=p?"none":"";$("#projectView").style.display=p?"block":"none";
+  if(stlStop){stlStop();stlStop=null;}
+  if(p){renderProject(p);window.scrollTo(0,0);document.title=p.title+" · Mohamad Fawaz";}
+  else{document.title="Mohamad Fawaz engineering portfolio";const t=h&&document.getElementById(h);if(t)t.scrollIntoView();else window.scrollTo(0,0);}}
+const lb=$("#lb"),lbClose=()=>lb.classList.remove("on");
+document.addEventListener("click",e=>{const z=e.target.closest("[data-zoom]");if(z){$("#lbImg").src=z.dataset.zoom;$("#lbImg").alt=z.dataset.cap;$("#lbCap").textContent=z.dataset.cap;lb.classList.add("on");$("#lbClose").focus();}else if(e.target.closest("#lb"))lbClose();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")lbClose();});
+window.addEventListener("hashchange",()=>{lbClose();route();});
+$("#reviewToggle").addEventListener("click",e=>{const on=document.body.classList.toggle("review");e.currentTarget.textContent="Review notes: "+(on?"on":"off");e.currentTarget.setAttribute("aria-pressed",on);});
+function gearPath(N,rp){const s=2*Math.PI/N,ro=rp+4,rr=rp-4.5;let d="";for(let i=0;i<N;i++){const a=i*s-s/2;[[rr,0],[rr,.22],[ro,.36],[ro,.64],[rr,.78]].forEach(([r,k],j)=>{const t=a+k*s;d+=(i+j?"L":"M")+(r*Math.cos(t)).toFixed(2)+","+(r*Math.sin(t)).toFixed(2);});}return d+"Z";}
+$("#gears").innerHTML=`<g transform="translate(62,82)"><g class="spin"><path d="${gearPath(12,42)}"/><circle r="42"/><path d="M-9,0a9,9 0 1,0 18,0a9,9 0 1,0 -18,0"/></g></g><g transform="translate(167,82)"><g class="g2 spin"><g transform="rotate(10)"><path d="${gearPath(18,63)}"/><circle r="63"/><path d="M-11,0a11,11 0 1,0 22,0a11,11 0 1,0 -22,0"/></g></g></g>`;
+document.querySelector(".bgear").innerHTML=`<path fill-rule="evenodd" d="${gearPath(10,40)}M-14,0a14,14 0 1,0 28,0a14,14 0 1,0 -28,0Z"/>`;
+renderFilters();renderGrid();renderSkills();route();
+</script>
+</body>
+</html>
